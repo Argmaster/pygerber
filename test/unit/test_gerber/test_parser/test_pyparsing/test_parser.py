@@ -3,7 +3,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import pytest
+from pyparsing import ParseException
 
+from pygerber.gerber.ast.nodes import D01, G04, M02, MO
 from pygerber.gerber.parser.pyparsing.parser import Parser
 from test.unit.test_gerber.common import (
     GERBER_ASSETS_INDEX,
@@ -74,3 +76,21 @@ def test_pyparsing_parser_grammar(asset: Asset, config: Config) -> None:
     parser = Parser()
 
     parser.parse(source)
+
+
+def test_empty_commands_are_skipped() -> None:
+    """Empty commands between Gerber commands do not produce AST nodes."""
+    source = "*\nG04 Example*\n*\n%MOMM*%\n*\n*\nX10000*\nM02*"
+    result = Parser().parse(source)
+
+    assert [type(node) for node in result.nodes] == [G04, MO, D01, M02]
+    end_of_file = result.nodes[-1]
+    assert end_of_file.source_info is not None
+    assert end_of_file.source_info.location == source.index("M02*")
+
+
+@pytest.mark.parametrize("source", ["*\n*", "G04 Example*\n*\n%MOMM**%\nM02*"])
+def test_empty_commands_do_not_replace_valid_commands(source: str) -> None:
+    """A file still needs a command and valid extended command syntax."""
+    with pytest.raises(ParseException):
+        Parser().parse(source)

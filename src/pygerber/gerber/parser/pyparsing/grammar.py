@@ -195,20 +195,21 @@ class Grammar:
                 nodes=tokens.as_list(),
             )
 
+        # Some exporters emit empty commands that would otherwise match an implicit D01.
+        empty_commands = pp.ZeroOrMore(self._asterisk.suppress())
+        command = pp.MatchFirst(
+            [
+                self.d_codes_standalone,
+                self.g_codes,
+                self.load_commands,
+                self.aperture(),
+                self.attribute,
+                self.properties,
+                self.m_codes,
+            ]
+        )
         root = (
-            pp.OneOrMore(
-                pp.MatchFirst(
-                    [
-                        self.d_codes_standalone,
-                        self.g_codes,
-                        self.load_commands,
-                        self.aperture(),
-                        self.attribute,
-                        self.properties,
-                        self.m_codes,
-                    ]
-                )
-            )
+            (empty_commands + pp.OneOrMore(command + empty_commands))
             .set_results_name("root_node")
             .set_parse_action(_)
         )
