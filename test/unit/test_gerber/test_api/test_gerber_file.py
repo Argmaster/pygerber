@@ -61,11 +61,10 @@ X0Y0D03*
 M02*"""
     )
 
-    with pytest.raises(ValueError) as exc_info:
+    with pytest.raises(
+        ValueError,
+        match="SR X repeat count must be an integer greater than or equal to 1",
+    ) as exc_info:
         gerber._get_rvmc()
 
-    assert (
-        "SR X repeat count must be an integer greater than or equal to 1"
-        in str(exc_info.value)
-    )
     assert f"got {repeat_x!r}" in str(exc_info.value)
