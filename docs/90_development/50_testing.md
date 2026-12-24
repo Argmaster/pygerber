@@ -24,6 +24,56 @@ regenerated assets, use `--auto-commit-regenerated` flag.
 pytest -k test_gerber_convert_png --regenerate --auto-commit-regenerated
 ```
 
+## Reference images
+
+Reference assets are declared in `test/assets/reference/` (for the console tests) and
+next to the input assets in `test/assets/gerberx3/` (for the e2e tests). Every
+declaration points to a file in the
+[pygerber_reference_assets](https://github.com/PyGerber/pygerber_reference_assets)
+repository through the shared `REFERENCE_REPOSITORY` object, for example:
+
+```python
+CONVERT_PNG_REFERENCE_IMAGE = ImageAsset[GitFile].new(
+    REFERENCE_REPOSITORY.file("reference/pygerber/console/convert_png.png"),
+    ImageFormat.PNG,
+)
+```
+
+**Where they come from.** When test suite is imported, `REFERENCE_REPOSITORY` shallow
+clones the `main` branch of the reference repository into
+`.pytest_cache/<hash>` in the current working directory (the hash is derived from
+repository URL and branch). On every following run the clone is fetched and
+**hard reset** to `origin/main`, so tests always compare against the published
+references. This means first test run needs network access, and any local, uncommitted
+edit of the clone is discarded on the next run.
+
+**How to regenerate them.** References are produced by the tests themselves, from the
+output of the current code:
+
+1. Make sure the change which alters the output is intended. Compare old and new images
+   first, e.g. with `--show-images` (see [Image comparison](#image-comparison)).
+2. Run the affected test (or tests) with `--regenerate`. Tests supporting it
+   take the `is_regeneration_enabled` fixture and, instead of comparing, write the fresh
+   output over the reference file in the local clone:
+
+    ```bash
+    pytest -k test_gerber_merge_convert_png --regenerate
+    ```
+
+3. Add `--auto-commit-regenerated` to also commit the changed file and push it to
+   `origin/main` of the reference repository (requires push access, so only
+   maintainers can do it). Without that flag, changes remain in the local clone and
+   can be inspected, committed and pushed manually from `.pytest_cache/<hash>`, before
+   next test run resets the clone.
+4. Run the tests again without `--regenerate` to confirm they pass against the new
+   references.
+
+!!! warning
+
+    Regenerate only tests you actually mean to change, prefer selecting them with `-k`
+    over running the whole suite with `--regenerate`. Lossy formats (JPEG, WebP) are
+    re-encoded when saved, which is why their comparisons use a tolerance.
+
 ## Image comparison
 
 Generated images are compared with reference images pixel by pixel, using
