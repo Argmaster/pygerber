@@ -28,6 +28,7 @@ from pygerber.vm.types.style import Style
 
 if TYPE_CHECKING:
     import PIL.Image
+    import shapely as sh
 
     from pygerber.gerber.ast.nodes import File
     from pygerber.vm.rvmc import RVMC
@@ -357,6 +358,19 @@ class ShapelyImage(Image):
         super().__init__(image_space=image_space)
         self._result = result
         self._style = style
+
+    def get_style(self) -> Style:
+        """Get style used for rendering of this image."""
+        return self._style
+
+    def get_shape_mm(self) -> sh.geometry.base.BaseGeometry:
+        """Get geometry of this image with coordinates converted to millimeters."""
+        shape = self._result.shape
+        if self.get_image_space().units == Units.Inches:
+            from shapely.affinity import scale  # noqa: PLC0415
+
+            return scale(shape, xfact=25.4, yfact=25.4, origin=(0, 0))
+        return shape
 
     def save(self, destination: str | Path | BinaryIO) -> None:
         """Write rendered image as SVG to location or buffer.

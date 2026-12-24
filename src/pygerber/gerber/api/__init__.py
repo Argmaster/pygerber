@@ -7,6 +7,7 @@ from __future__ import annotations
 from pygerber.gerber.api._composite_view import (
     CompositeImage,
     CompositePillowImage,
+    CompositeShapelyImage,
     CompositeView,
 )
 from pygerber.gerber.api._errors import PathToGerberJobProjectNotDefinedError
@@ -42,6 +43,7 @@ __all__ = [
     "Color",
     "CompositeImage",
     "CompositePillowImage",
+    "CompositeShapelyImage",
     "CompositeView",
     "DesignRules",
     "FileTypeEnum",

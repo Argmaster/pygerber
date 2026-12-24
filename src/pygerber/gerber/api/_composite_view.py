@@ -1,11 +1,17 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Iterable, Sequence
+from pathlib import Path
+from typing import TYPE_CHECKING, BinaryIO, Iterable, Sequence
 
 from PIL import Image
 
 from pygerber.gerber.api._file_type import COLOR_MAP_T
-from pygerber.gerber.api._gerber_file import GerberFile, PillowImage, _PillowSaveMixin
+from pygerber.gerber.api._gerber_file import (
+    GerberFile,
+    PillowImage,
+    ShapelyImage,
+    _PillowSaveMixin,
+)
 
 if TYPE_CHECKING:
     from typing_extensions import Self
@@ -13,6 +19,83 @@ if TYPE_CHECKING:
 
 class CompositeImage:
     """Image composed of multiple sub-images."""
+
+
+class CompositeShapelyImage(CompositeImage):
+    """Vector image composed of multiple sub-images, rendered with Shapely."""
+
+    def __init__(self, sub_images: list[ShapelyImage]) -> None:
+        self._sub_images = sub_images
+
+    def get_sub_images(self) -> Sequence[ShapelyImage]:
+        """Get sequence containing sub-images."""
+        return self._sub_images
+
+    def save(self, destination: str | Path | BinaryIO) -> None:
+        """Write composed image as SVG to location or buffer.
+
+        Parameters
+        ----------
+        destination : str | Path | BinaryIO
+            `str` and `Path` objects are interpreted as file paths and opened with
+            truncation. `BinaryIO`-like (files, BytesIO) objects are written to
+            directly.
+
+        """
+        self.save_svg(destination)
+
+    def save_svg(self, destination: str | Path | BinaryIO) -> None:
+        """Write composed image as SVG to location or buffer.
+
+        Sub-images are drawn from first to last, each with style of its own, in
+        millimeters regardless of units used by source files.
+
+        Parameters
+        ----------
+        destination : str | Path | BinaryIO
+            `str` and `Path` objects are interpreted as file paths and opened with
+            truncation. `BinaryIO`-like (files, BytesIO) objects are written to
+            directly.
+
+        """
+        data = self._to_svg().encode("utf-8")
+
+        if isinstance(destination, (str, Path)):
+            Path(destination).write_bytes(data)
+        else:
+            destination.write(data)
+
+    def _to_svg(self) -> str:
+        layers = [
+            (image.get_shape_mm(), image.get_style()) for image in self._sub_images
+        ]
+        layers = [(shape, style) for shape, style in layers if not shape.is_empty]
+
+        header = (
+            '<svg xmlns="http://www.w3.org/2000/svg" '
+            'xmlns:xlink="http://www.w3.org/1999/xlink" '
+        )
+        if not layers:
+            return f"{header}/>"
+
+        bounds = [shape.bounds for shape, _ in layers]
+        xmin = min(b[0] for b in bounds)
+        ymin = min(b[1] for b in bounds)
+        xmax = max(b[2] for b in bounds)
+        ymax = max(b[3] for b in bounds)
+        dx = xmax - xmin
+        dy = ymax - ymin
+
+        groups = "".join(
+            shape.svg(scale_factor=0.0, fill_color=style.foreground.to_hex())
+            for shape, style in layers
+        ).replace('stroke="#555555"', 'stroke="#00000000"')
+
+        return (
+            f'{header}width="{dx}" height="{dy}" viewBox="{xmin} {ymin} {dx} {dy}" '
+            'preserveAspectRatio="xMidYMid meet" >'
+            f'<g transform="matrix(1,0,0,-1,0,{ymax + ymin})">{groups}</g></svg>'
+        )
 
 
 class CompositePillowImage(CompositeImage, _PillowSaveMixin):
@@ -52,7 +135,7 @@ class CompositeView:
 
         Color map can be changed at any time before calling one of `render_*` functions.
         Color map will not take effect for any files that have dedicated
-        `override_style` options set.
+        `default_style` set (applies to Pillow rendering only).
         """
         for file in self._files:
             file.set_color_map(color_map)
@@ -105,6 +188,17 @@ class CompositeView:
             )
 
         return CompositePillowImage(sub_images, image)
+
+    def render_with_shapely(self) -> CompositeShapelyImage:
+        """Render project to vector image using Shapely.
+
+        Resulting image can be saved as SVG. Files are drawn from first to last, each
+        with color selected by its file type or color map, like in
+        `render_with_pillow`. Requires `shapely` extras to be installed.
+        """
+        return CompositeShapelyImage(
+            [file.render_with_shapely() for file in self.files]
+        )
 
     def __str__(self) -> str:
         return f"{self.__class__.__qualname__}({self.files})"

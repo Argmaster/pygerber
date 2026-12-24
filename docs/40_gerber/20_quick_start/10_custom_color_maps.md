@@ -23,7 +23,9 @@ Style selection differs by rendering backend. Shapely rendering uses the color m
 no `style` is passed to `render_with_shapely()`. Pillow rendering uses the instance's
 `default_style` first; it defaults to `Style.presets.DEBUG_1_ALPHA` and takes precedence
 over `render_with_pillow(style=...)`. To use the map or the per-render `style` with
-Pillow, create the `GerberFile` with `default_style=None`.
+Pillow, create the `GerberFile` with `default_style=None`. The `pygerber gerber` command
+line tools do that, so they select colors by file type unless `-s/--style` is given.
+`CompositeView.render_with_shapely()` uses the color map of each file, the same way.
 
 ## Single file example
 
