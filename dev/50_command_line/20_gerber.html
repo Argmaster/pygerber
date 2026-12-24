@@ -1660,6 +1660,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Image conversions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#colors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Colors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merging-multiple-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merging multiple files
+      
+    </span>
+  </a>
+  
 </li>
       
         <li class="md-nav__item">
@@ -10063,6 +10091,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Image conversions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#colors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Colors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merging-multiple-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Merging multiple files
+      
+    </span>
+  </a>
+  
 </li>
       
         <li class="md-nav__item">
@@ -10134,6 +10190,31 @@ to small for others, so keep in mind that it may be necessary to adjust it.</p>
 <p>For vector images, you can convert Gerber files to SVG format:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>pygerber<span class="w"> </span>gerber<span class="w"> </span>convert<span class="w"> </span>svg<span class="w"> </span><span class="s2">&quot;my_gerber_file.gbr&quot;</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;output.svg&quot;</span>
 </span></code></pre></div>
+<h3 id="colors">Colors<a class="headerlink" href="#colors" title="Anchor link to this section for reference">&para;</a></h3>
+<p>By default, colors are selected based on the type (function) of the Gerber file, so
+copper, solder mask, silkscreen and other layers are rendered with different colors. The
+type is inferred from the file extension (e.g. <code>.gtl</code>, <code>.gts</code>, <code>.gto</code>) or from the
+<code>.FileFunction</code> file attribute. If inference gives wrong result, you can select the type
+manually with <code>-t</code>/<code>--file-type</code>, for example <code>-t COPPER</code>. Files of unrecognized type
+are rendered with a neutral debug style.</p>
+<p>To ignore file type and force specific colors, use <code>-s</code>/<code>--style</code> to pick one of the
+predefined styles:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pygerber<span class="w"> </span>gerber<span class="w"> </span>convert<span class="w"> </span>png<span class="w"> </span><span class="s2">&quot;my_gerber_file.gbr&quot;</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;output.png&quot;</span><span class="w"> </span>-s<span class="w"> </span>copper_alpha
+</span></code></pre></div>
+<p>For arbitrary colors use <code>-s CUSTOM</code> together with <code>-f</code>/<code>--foreground</code> and
+<code>-b</code>/<code>--background</code> options, which accept colors in hex format:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pygerber<span class="w"> </span>gerber<span class="w"> </span>convert<span class="w"> </span>png<span class="w"> </span><span class="s2">&quot;my_gerber_file.gbr&quot;</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;output.png&quot;</span><span class="w"> </span>-s<span class="w"> </span>CUSTOM<span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;#B87333&quot;</span><span class="w"> </span>-b<span class="w"> </span><span class="s2">&quot;#00000000&quot;</span>
+</span></code></pre></div>
+<h2 id="merging-multiple-files">Merging multiple files<a class="headerlink" href="#merging-multiple-files" title="Anchor link to this section for reference">&para;</a></h2>
+<p>Multiple Gerber files, e.g. layers of a single PCB, can be rendered and stacked into a
+single image with <code>merge-convert</code> commands. Files are drawn from first to last, so the
+first file is the bottom-most layer:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pygerber<span class="w"> </span>gerber<span class="w"> </span>merge-convert<span class="w"> </span>png<span class="w"> </span><span class="s2">&quot;board-Cu.gbr&quot;</span><span class="w"> </span><span class="s2">&quot;board-Mask.gbr&quot;</span><span class="w"> </span><span class="s2">&quot;board-Silkscreen.gbr&quot;</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;output.png&quot;</span>
+</span></code></pre></div>
+<p>Each file is colored according to its own detected type, as described in
+<a href="#colors">Colors</a>. The <code>-t</code>/<code>--file-type</code> option applies to all files at once, and
+<code>-s</code>/<code>--style</code> (with <code>-f</code> and <code>-b</code> for <code>CUSTOM</code>) forces the same style for all of them.
+JPEG output is available with <code>pygerber gerber merge-convert jpeg</code>.</p>
 <p>Technically each conversion command supports selection of implementation of the
 rendering engine, but currently there is only one raster and one vector engine
 available.</p>
@@ -10150,14 +10231,14 @@ files to make them more readable or the opposite, to compress them to save preci
 space. Technically, formatter includes also minor code modernization features although
 less powerful than the Optimizer.</p>
 <p>Let's have a look at an example of how one could format a Gerber file:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pygerber<span class="w"> </span>gerber<span class="w"> </span>format<span class="w"> </span><span class="s2">&quot;my_gerber_file.gbr&quot;</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;output.gbr&quot;</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>pygerber<span class="w"> </span>gerber<span class="w"> </span>format<span class="w"> </span><span class="s2">&quot;my_gerber_file.gbr&quot;</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;output.gbr&quot;</span>
 </span></code></pre></div>
 <p>Quite simple, isn't it? You can customize how file will be formatted (default settings
 are really basic) by providing either inline configuration in JSON format or by using a
 configuration file (also in JSON format).</p>
 <p>Here is a simple example of how you could adjust indentation of macro bodies to 4
 spaces:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pygerber<span class="w"> </span>gerber<span class="w"> </span>format<span class="w"> </span>src/pygerber/examples/carte_test-B_Cu.gbr<span class="w"> </span>-o<span class="w"> </span>formatted.gbr<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;{\&quot;macro_body_indent\&quot;: 4}&#39;</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>pygerber<span class="w"> </span>gerber<span class="w"> </span>format<span class="w"> </span>src/pygerber/examples/carte_test-B_Cu.gbr<span class="w"> </span>-o<span class="w"> </span>formatted.gbr<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;{\&quot;macro_body_indent\&quot;: 4}&#39;</span>
 </span></code></pre></div>
 <p>For more information about available configuration options, please refer to the
 reference of <code>Options</code> class in
