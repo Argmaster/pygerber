@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from pygerber.gerber.api import FileTypeEnum, GerberFile
+from pygerber.gerber.api import GerberFile
+from pygerber.gerber.api._file_type import FileTypeEnum
 
 
 @pytest.mark.parametrize(

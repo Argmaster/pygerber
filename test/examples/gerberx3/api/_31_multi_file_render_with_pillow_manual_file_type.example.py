@@ -1,6 +1,7 @@
-from pygerber.gerber.api import GerberFile, CompositeView, FileTypeEnum
+from pygerber.gerber.api import GerberFile, CompositeView
 
 from pygerber.examples import ExamplesEnum, load_example
+from pygerber.gerber.api._file_type import FileTypeEnum
 
 gerber_source_code = load_example(ExamplesEnum.UCAMCO_2_11_2)
 

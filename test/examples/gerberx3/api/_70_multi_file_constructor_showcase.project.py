@@ -1,5 +1,6 @@
 from pygerber.examples import ExamplesEnum, load_example
-from pygerber.gerber.api import CompositeView, GerberFile, FileTypeEnum
+from pygerber.gerber.api import CompositeView, GerberFile
+from pygerber.gerber.api._file_type import FileTypeEnum
 
 
 project = CompositeView(

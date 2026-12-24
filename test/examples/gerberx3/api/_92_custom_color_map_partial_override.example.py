@@ -1,7 +1,9 @@
 from pygerber.gerber.api import GerberFile
 
 from pygerber.examples import ExamplesEnum, load_example
-from pygerber.gerber.api import FileTypeEnum, Color, Style, DEFAULT_ALPHA_COLOR_MAP
+from pygerber.gerber.api import Color, Style
+from pygerber.gerber.api._file_type import FileTypeEnum
+from pygerber.gerber.api._maps import DEFAULT_ALPHA_COLOR_MAP
 
 
 # We can copy DEFAULT_ALPHA_COLOR_MAP and update it with our custom values to avoid

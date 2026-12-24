@@ -10,8 +10,8 @@ from typing import Any, ClassVar, List, Optional
 from pydantic import BaseModel, ConfigDict, Field
 
 from pygerber.gerber.api._composite_view import CompositeView
-from pygerber.gerber.api._enums import FileTypeEnum
 from pygerber.gerber.api._errors import PathToGerberJobProjectNotDefinedError
+from pygerber.gerber.api._file_type import FileTypeEnum
 from pygerber.gerber.api._gerber_file import GerberFile
 from pygerber.gerber.api._project import Project
 

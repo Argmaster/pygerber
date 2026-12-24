@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Iterable, Sequence
 
 from PIL import Image
 
-from pygerber.gerber.api._enums import COLOR_MAP_T
+from pygerber.gerber.api._file_type import COLOR_MAP_T
 from pygerber.gerber.api._gerber_file import GerberFile, PillowImage, _PillowSaveMixin
 
 if TYPE_CHECKING:
@@ -48,7 +48,12 @@ class CompositeView:
         self._files = tuple(files)
 
     def set_color_map(self, color_map: COLOR_MAP_T) -> Self:
-        """Set color map for all files."""
+        """Set color map for all files.
+
+        Color map can be changed at any time before calling one of `render_*` functions.
+        Color map will not take effect for any files that have dedicated
+        `override_style` options set.
+        """
         for file in self._files:
             file.set_color_map(color_map)
         return self

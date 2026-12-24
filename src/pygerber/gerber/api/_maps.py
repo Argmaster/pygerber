@@ -1,0 +1,87 @@
+from __future__ import annotations
+
+from typing import Dict, TypeAlias
+
+from pygerber.gerber.api._file_type import FileTypeEnum
+from pygerber.vm.types.style import Style
+
+GERBER_EXTENSION_TO_FILE_TYPE_MAPPING: Dict[str, FileTypeEnum] = {
+    ".grb": FileTypeEnum.INFER_FROM_ATTRIBUTES,
+    ".gbr": FileTypeEnum.INFER_FROM_ATTRIBUTES,
+    ".gto": FileTypeEnum.SILK,
+    ".gbo": FileTypeEnum.SILK,
+    ".gpt": FileTypeEnum.PADS,
+    ".gpb": FileTypeEnum.PADS,
+    ".gts": FileTypeEnum.SOLDERMASK,
+    ".gbs": FileTypeEnum.SOLDERMASK,
+    ".gtl": FileTypeEnum.COPPER,
+    ".gbl": FileTypeEnum.COPPER,
+    ".gtp": FileTypeEnum.PASTE,
+    ".gbp": FileTypeEnum.PASTE,
+}
+
+COLOR_MAP_T: TypeAlias = Dict[FileTypeEnum, Style]
+
+DEFAULT_COLOR_MAP: COLOR_MAP_T = {
+    FileTypeEnum.COPPER: Style.presets.COPPER,
+    FileTypeEnum.MASK: Style.presets.SOLDER_MASK,
+    FileTypeEnum.PASTE: Style.presets.PASTE_MASK,
+    FileTypeEnum.SILK: Style.presets.SILK,
+    FileTypeEnum.EDGE: Style.presets.SILK,
+    FileTypeEnum.OTHER: Style.presets.DEBUG_1_ALPHA,
+    FileTypeEnum.UNDEFINED: Style.presets.DEBUG_1_ALPHA,
+    FileTypeEnum.PLATED: Style.presets.SOLDER_MASK,
+    FileTypeEnum.NON_PLATED: Style.presets.PASTE_MASK,
+    FileTypeEnum.PROFILE: Style.presets.SILK,
+    FileTypeEnum.SOLDERMASK: Style.presets.SOLDER_MASK,
+    FileTypeEnum.LEGEND: Style.presets.SILK,
+    FileTypeEnum.COMPONENT: Style.presets.PASTE_MASK,
+    FileTypeEnum.GLUE: Style.presets.PASTE_MASK,
+    FileTypeEnum.CARBONMASK: Style.presets.SOLDER_MASK,
+    FileTypeEnum.GOLDMASK: Style.presets.SOLDER_MASK,
+    FileTypeEnum.HEATSINKMASK: Style.presets.SOLDER_MASK,
+    FileTypeEnum.PEELABLEMASK: Style.presets.SOLDER_MASK,
+    FileTypeEnum.SILVERMASK: Style.presets.SOLDER_MASK,
+    FileTypeEnum.TINMASK: Style.presets.SOLDER_MASK,
+    FileTypeEnum.DEPTHROUT: Style.presets.PASTE_MASK,
+    FileTypeEnum.VCUT: Style.presets.PASTE_MASK,
+    FileTypeEnum.VIAFILL: Style.presets.PASTE_MASK,
+    FileTypeEnum.PADS: Style.presets.PASTE_MASK,
+    FileTypeEnum.DRILLMAP: Style.presets.SILK,
+    FileTypeEnum.FABRICATIONDRAWING: Style.presets.SILK,
+    FileTypeEnum.VCUTMAP: Style.presets.SILK,
+    FileTypeEnum.ASSEMBLYDRAWING: Style.presets.SILK,
+    FileTypeEnum.ARRAYDRAWING: Style.presets.SILK,
+    FileTypeEnum.OTHERDRAWING: Style.presets.SILK,
+}
+DEFAULT_ALPHA_COLOR_MAP: COLOR_MAP_T = {
+    FileTypeEnum.COPPER: Style.presets.COPPER_ALPHA,
+    FileTypeEnum.MASK: Style.presets.SOLDER_MASK_ALPHA,
+    FileTypeEnum.PASTE: Style.presets.PASTE_MASK_ALPHA,
+    FileTypeEnum.SILK: Style.presets.SILK_ALPHA,
+    FileTypeEnum.EDGE: Style.presets.SILK_ALPHA,
+    FileTypeEnum.OTHER: Style.presets.DEBUG_1_ALPHA,
+    FileTypeEnum.UNDEFINED: Style.presets.DEBUG_1_ALPHA,
+    FileTypeEnum.PLATED: Style.presets.SOLDER_MASK_ALPHA,
+    FileTypeEnum.NON_PLATED: Style.presets.PASTE_MASK_ALPHA,
+    FileTypeEnum.PROFILE: Style.presets.SILK_ALPHA,
+    FileTypeEnum.SOLDERMASK: Style.presets.SOLDER_MASK_ALPHA,
+    FileTypeEnum.LEGEND: Style.presets.SILK_ALPHA,
+    FileTypeEnum.COMPONENT: Style.presets.PASTE_MASK_ALPHA,
+    FileTypeEnum.GLUE: Style.presets.PASTE_MASK_ALPHA,
+    FileTypeEnum.CARBONMASK: Style.presets.SOLDER_MASK_ALPHA,
+    FileTypeEnum.GOLDMASK: Style.presets.SOLDER_MASK_ALPHA,
+    FileTypeEnum.HEATSINKMASK: Style.presets.SOLDER_MASK_ALPHA,
+    FileTypeEnum.PEELABLEMASK: Style.presets.SOLDER_MASK_ALPHA,
+    FileTypeEnum.SILVERMASK: Style.presets.SOLDER_MASK_ALPHA,
+    FileTypeEnum.TINMASK: Style.presets.SOLDER_MASK_ALPHA,
+    FileTypeEnum.DEPTHROUT: Style.presets.PASTE_MASK_ALPHA,
+    FileTypeEnum.VCUT: Style.presets.PASTE_MASK_ALPHA,
+    FileTypeEnum.VIAFILL: Style.presets.PASTE_MASK_ALPHA,
+    FileTypeEnum.PADS: Style.presets.PASTE_MASK_ALPHA,
+    FileTypeEnum.FABRICATIONDRAWING: Style.presets.SILK_ALPHA,
+    FileTypeEnum.VCUTMAP: Style.presets.SILK_ALPHA,
+    FileTypeEnum.ASSEMBLYDRAWING: Style.presets.SILK_ALPHA,
+    FileTypeEnum.ARRAYDRAWING: Style.presets.SILK_ALPHA,
+    FileTypeEnum.OTHERDRAWING: Style.presets.SILK_ALPHA,
+}

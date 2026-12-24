@@ -1,5 +1,6 @@
 from pygerber.examples import ExamplesEnum, load_example
-from pygerber.gerber.api import CompositeView, GerberFile, FileTypeEnum, Color, Style
+from pygerber.gerber.api import CompositeView, GerberFile, Color, Style
+from pygerber.gerber.api._file_type import FileTypeEnum
 
 
 my_color_map = {

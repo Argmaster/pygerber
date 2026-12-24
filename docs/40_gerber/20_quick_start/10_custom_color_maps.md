@@ -12,11 +12,18 @@ Layer (file) type is expressed as `FileTypeEnum` value while style is expressed 
 
 There are two predefined color maps in `pygerber.gerber.api`: `DEFAULT_COLOR_MAP` and
 `DEFAULT_ALPHA_COLOR_MAP`. By default second one is used in `GerberFile` class during
-rendering.
+style selection.
 
 To create custom color map you need to create dictionary with keys being `FileTypeEnum`
 values and values being `Style` instances. Then to change color map used by `GerberFile`
-you need to call `set_color_map` method with your custom color map as argument.
+you can pass it as the `color_map` keyword argument to `from_str()`, `from_file()` or
+`from_buffer()`, or call `set_color_map()` on an existing instance.
+
+Style selection differs by rendering backend. Shapely rendering uses the color map when
+no `style` is passed to `render_with_shapely()`. Pillow rendering uses the instance's
+`default_style` first; it defaults to `Style.presets.DEBUG_1_ALPHA` and takes precedence
+over `render_with_pillow(style=...)`. To use the map or the per-render `style` with
+Pillow, create the `GerberFile` with `default_style=None`.
 
 ## Single file example
 

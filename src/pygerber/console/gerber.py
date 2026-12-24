@@ -9,8 +9,9 @@ from typing import Any, Callable, Iterable, Literal, Optional
 import click
 
 from pygerber.gerber import formatter
-from pygerber.gerber.api import Color, FileTypeEnum, GerberFile, Style
+from pygerber.gerber.api import Color, GerberFile, Style
 from pygerber.gerber.api._composite_view import CompositeView
+from pygerber.gerber.api._file_type import FileTypeEnum
 from pygerber.vm.shapely.vm import is_shapely_available
 from pygerber.vm.types.color import InvalidHexColorLiteralError
 

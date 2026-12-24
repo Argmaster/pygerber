@@ -38,10 +38,17 @@ Each of the factory methods listed above accept optional `file_type`
 this parameter is not set, by default PyGerber will try to guess file type based on file
 extension and/or
 [file attributes](https://www.ucamco.com/files/downloads/file_en/456/gerber-layer-format-specification-revision-2022-02_en.pdf#page=125).
+The factory methods also accept keyword-only `default_style` and `color_map` options.
+`default_style` selects the style used by Pillow rendering and defaults to
+`Style.presets.DEBUG_1_ALPHA`. `color_map` selects the map used to resolve styles from
+file types.
 
 !!! info
 
-    File type affects color of rendered image if color scheme is not explicitly set.
+    For Shapely rendering, file type and the color map determine the style when no
+    `style` is passed to the render method. For Pillow rendering, `default_style` takes
+    precedence over the `style` argument; pass `default_style=None` to use the render
+    method's `style` or resolve the style from file type and color map.
 
 ## Configuring `GerberFile` object
 
@@ -141,19 +148,21 @@ format using `save()` method
 
 ### Image colors
 
-There are three ways to change color of image created with `render_with_*()` methods.
+Style selection depends on the rendering backend and the `GerberFile` configuration.
 
-First way is to explicitly pass `Style` instance as `style` parameter to
-`render_with_*()` method. Style class offers predefined styles which can be accessed by
-`Style.presets.<preset-name>`.
+For Pillow rendering, `default_style` supplied when creating the `GerberFile` takes
+precedence over the `style` parameter of `render_with_pillow()`. Set `default_style=None`
+to use that render parameter, or to let file type and the color map determine the style
+when `style` is omitted.
 
-Second way is to change Gerber file type. File type can be deduced automatically but
-also can be explicitly set in `GerberFile` factory method (`from_str`, `from_file`
-etc.). File type will be mapped to specific `Style` based on color map.
+For Shapely rendering, pass a `Style` instance as the `style` parameter to
+`render_with_shapely()`. If omitted, the file type is mapped to a style using the
+configured color map. File type can be inferred automatically or explicitly set in a
+`GerberFile` factory method (`from_str`, `from_file`, etc.).
 
-Third way is to change what color map is used to convert file types to styles. This can
-be achieved with `set_color_map()`, but for more details on how to specify custom color
-maps see [Custom color maps](./10_custom_color_maps.md).
+The color map can be supplied when creating the `GerberFile` or changed later with
+`set_color_map()`. For details on creating custom color maps, see
+[Custom color maps](./10_custom_color_maps.md).
 
 ## Formatting Gerber file
 

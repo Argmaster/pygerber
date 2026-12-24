@@ -1,7 +1,8 @@
 from pygerber.gerber.api import GerberFile
 
 from pygerber.examples import ExamplesEnum, load_example
-from pygerber.gerber.api import FileTypeEnum, Color, Style
+from pygerber.gerber.api import Color, Style
+from pygerber.gerber.api._file_type import FileTypeEnum
 
 
 # Define a custom color map as a dictionary. We dont have to map all file types, only

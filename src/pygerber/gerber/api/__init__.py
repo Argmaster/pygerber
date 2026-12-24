@@ -9,12 +9,10 @@ from pygerber.gerber.api._composite_view import (
     CompositePillowImage,
     CompositeView,
 )
-from pygerber.gerber.api._enums import (
-    DEFAULT_ALPHA_COLOR_MAP,
-    DEFAULT_COLOR_MAP,
+from pygerber.gerber.api._errors import PathToGerberJobProjectNotDefinedError
+from pygerber.gerber.api._file_type import (
     FileTypeEnum,
 )
-from pygerber.gerber.api._errors import PathToGerberJobProjectNotDefinedError
 from pygerber.gerber.api._gerber_file import (
     GerberFile,
     Image,
@@ -34,6 +32,7 @@ from pygerber.gerber.api._gerber_job_file import (
     ProjectId,
     Size,
 )
+from pygerber.gerber.api._maps import DEFAULT_ALPHA_COLOR_MAP, DEFAULT_COLOR_MAP
 from pygerber.gerber.formatter.options import Options
 from pygerber.vm.types import Color, Style
 

@@ -4,16 +4,17 @@ from __future__ import annotations
 
 from enum import Enum
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, BinaryIO, Literal, Optional, TextIO
+from typing import TYPE_CHECKING, Any, BinaryIO, Optional, TextIO
 
 import pyparsing as pp
 
 from pygerber.gerber import formatter
-from pygerber.gerber.api._enums import (
+from pygerber.gerber.api._file_type import (
     COLOR_MAP_T,
-    DEFAULT_ALPHA_COLOR_MAP,
+    CustomFileType,
     FileTypeEnum,
 )
+from pygerber.gerber.api._maps import DEFAULT_ALPHA_COLOR_MAP
 from pygerber.gerber.ast import State, get_final_state
 from pygerber.gerber.ast.nodes.attribute.TF import TF_FileFunction
 from pygerber.gerber.ast.nodes.enums import UnitMode
@@ -389,6 +390,11 @@ class ShapelyImage(Image):
         self._result.save_svg(destination, self._style)
 
 
+class SourceType(Enum):
+    Buffer = "@buffer"
+    String = "@string"
+
+
 class GerberFile:
     """Generic representation of Gerber file.
 
@@ -398,18 +404,25 @@ class GerberFile:
     def __init__(
         self,
         source_code: str,
-        file_type: FileTypeEnum,
-        source_type_or_path: Literal["@buffer", "@string"] | Path,
+        *,
+        file_type: FileTypeEnum | CustomFileType = FileTypeEnum.UNDEFINED,
+        source_type_or_path: SourceType | Path = SourceType.String,
+        default_style: Style = Style.presets.DEBUG_1_ALPHA,
+        color_map: COLOR_MAP_T = DEFAULT_ALPHA_COLOR_MAP,
     ) -> None:
         self._source_code = source_code
-        self._file_type = file_type
+
         self._parser_options: dict[str, Any] = {}
         self._compiler_options: dict[str, Any] = {}
+
         self._cached_ast: Optional[File] = None
         self._cached_rvmc: Optional[RVMC] = None
         self._cached_final_state: Optional[State] = None
-        self._color_map = DEFAULT_ALPHA_COLOR_MAP
+
+        self._file_type = file_type
         self._source_type_or_path = source_type_or_path
+        self._default_style = default_style
+        self._color_map = color_map
 
     @property
     def source_code(self) -> str:
@@ -417,7 +430,7 @@ class GerberFile:
         return self._source_code
 
     @property
-    def file_type(self) -> FileTypeEnum:
+    def file_type(self) -> FileTypeEnum | CustomFileType:
         """File type classification."""
         return self._file_type
 
@@ -431,6 +444,9 @@ class GerberFile:
         cls,
         file_path: str | Path,
         file_type: FileTypeEnum = FileTypeEnum.INFER,
+        *,
+        default_style: Style = Style.presets.DEBUG_1_ALPHA,
+        color_map: COLOR_MAP_T = DEFAULT_ALPHA_COLOR_MAP,
     ) -> Self:
         """Initialize object with Gerber source code loaded from file on disk.
 
@@ -440,6 +456,18 @@ class GerberFile:
             Path to Gerber file on disk.
         file_type : FileTypeEnum, optional
             File type classification, by default FileTypeEnum.INFER
+            In most cases FileTypeEnum.INFER will work just fine, but if you notice it
+            infers incorrect value, you can manually select one from predefined
+        default_style : Style
+            Default style to use. If file_type is FileTypeEnum.UNDEFINED, this
+            style will be used.
+        color_map : COLOR_MAP_T
+            Color map to use when converting file_type into style for rendering.
+
+        Returns
+        -------
+        Self
+            New instance of GerberFile object.
 
         """
         file_path = Path(file_path)
@@ -451,13 +479,22 @@ class GerberFile:
             if file_type == FileTypeEnum.UNDEFINED:
                 file_type = FileTypeEnum.INFER_FROM_ATTRIBUTES
 
-        return cls(file_path.read_text(encoding="utf-8"), file_type, file_path)
+        return cls(
+            file_path.read_text(encoding="utf-8"),
+            source_type_or_path=file_path,
+            file_type=file_type,
+            default_style=default_style,
+            color_map=color_map,
+        )
 
     @classmethod
     def from_str(
         cls,
         source_code: str,
         file_type: FileTypeEnum = FileTypeEnum.INFER,
+        *,
+        default_style: Style = Style.presets.DEBUG_1_ALPHA,
+        color_map: COLOR_MAP_T = DEFAULT_ALPHA_COLOR_MAP,
     ) -> Self:
         """Initialize GerberFile object with Gerber source code from string.
 
@@ -467,6 +504,11 @@ class GerberFile:
             Gerber source code as `str`object.
         file_type : FileTypeEnum, optional
             File type classification, by default FileTypeEnum.INFER
+        default_style : Style
+            Default style to use. If file_type is FileTypeEnum.UNDEFINED, this
+            style will be used.
+        color_map : COLOR_MAP_T
+            Color map to use when converting file_type into style for rendering.
 
         Returns
         -------
@@ -476,13 +518,22 @@ class GerberFile:
         """
         if file_type == FileTypeEnum.INFER_FROM_EXTENSION:
             file_type = FileTypeEnum.UNDEFINED
-        return cls(source_code, file_type, "@string")
+        return cls(
+            source_code,
+            source_type_or_path=SourceType.String,
+            file_type=file_type,
+            default_style=default_style,
+            color_map=color_map,
+        )
 
     @classmethod
     def from_buffer(
         cls,
         buffer: TextIO,
         file_type: FileTypeEnum = FileTypeEnum.INFER,
+        *,
+        default_style: Style = Style.presets.DEBUG_1_ALPHA,
+        color_map: COLOR_MAP_T = DEFAULT_ALPHA_COLOR_MAP,
     ) -> Self:
         """Initialize object with Gerber source code from readable buffer.
 
@@ -492,11 +543,27 @@ class GerberFile:
             Readable buffer with Gerber source code.
         file_type : FileTypeEnum, optional
             File type classification, by default FileTypeEnum.INFER
+        default_style : Style
+            Default style to use. If file_type is FileTypeEnum.UNDEFINED, this
+            style will be used.
+        color_map : COLOR_MAP_T
+            Color map to use when converting file_type into style for rendering.
+
+        Returns
+        -------
+        Self
+            New instance of GerberFile object.
 
         """
         if file_type == FileTypeEnum.INFER_FROM_EXTENSION:
             file_type = FileTypeEnum.UNDEFINED
-        return cls(buffer.read(), file_type, "@buffer")
+        return cls(
+            buffer.read(),
+            file_type=file_type,
+            source_type_or_path=SourceType.Buffer,
+            default_style=default_style,
+            color_map=color_map,
+        )
 
     def set_parser_options(self, **options: Any) -> Self:
         """Set parser options for this Gerber file.
@@ -603,11 +670,18 @@ class GerberFile:
             Style (color scheme) of rendered image, if value is None, `file_type` will
             be used. `file_type` was one of `FileTypeEnum.INFER*` attempt will be done
             to guess `file_type` based on extension and/or attributes, by default None
+
+            If style_override was set during initialization, style_override will be used
+            regardless of style option being set or not.
         dpmm : int, optional
             Resolution of image in dots per millimeter, by default 20
 
         """
-        style = self._dispatch_style(style)
+        style = (
+            self._dispatch_style(style)
+            if self._default_style is None
+            else self._default_style
+        )
 
         rvmc = self._get_rvmc()
         result = render(
