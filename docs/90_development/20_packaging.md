@@ -6,8 +6,8 @@ special build step before packaging.
 To build PyGerber `wheel` or `sdist` package from source you have to first set up
 development environment as described in [Environment setup](./10_env_setup.md) section.
 After completing initial setup of development environment, you should have
-[uv](https://docs.astral.sh/uv/) installed on your system. To build both wheel
-and source distribution packages, use following command:
+[uv](https://docs.astral.sh/uv/) installed on your system. To build both wheel and
+source distribution packages, use following command:
 
 ```
 uv build

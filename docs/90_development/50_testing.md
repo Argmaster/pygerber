@@ -40,31 +40,30 @@ CONVERT_PNG_REFERENCE_IMAGE = ImageAsset[GitFile].new(
 ```
 
 **Where they come from.** When test suite is imported, `REFERENCE_REPOSITORY` shallow
-clones the `main` branch of the reference repository into
-`.pytest_cache/<hash>` in the current working directory (the hash is derived from
-repository URL and branch). On every following run the clone is fetched and
-**hard reset** to `origin/main`, so tests always compare against the published
-references. This means first test run needs network access, and any local, uncommitted
-edit of the clone is discarded on the next run.
+clones the `main` branch of the reference repository into `.pytest_cache/<hash>` in the
+current working directory (the hash is derived from repository URL and branch). On every
+following run the clone is fetched and **hard reset** to `origin/main`, so tests always
+compare against the published references. This means first test run needs network
+access, and any local, uncommitted edit of the clone is discarded on the next run.
 
 **How to regenerate them.** References are produced by the tests themselves, from the
 output of the current code:
 
 1. Make sure the change which alters the output is intended. Compare old and new images
    first, e.g. with `--show-images` (see [Image comparison](#image-comparison)).
-2. Run the affected test (or tests) with `--regenerate`. Tests supporting it
-   take the `is_regeneration_enabled` fixture and, instead of comparing, write the fresh
-   output over the reference file in the local clone:
+2. Run the affected test (or tests) with `--regenerate`. Tests supporting it take the
+   `is_regeneration_enabled` fixture and, instead of comparing, write the fresh output
+   over the reference file in the local clone:
 
-    ```bash
-    pytest -k test_gerber_merge_convert_png --regenerate
-    ```
+   ```bash
+   pytest -k test_gerber_merge_convert_png --regenerate
+   ```
 
 3. Add `--auto-commit-regenerated` to also commit the changed file and push it to
-   `origin/main` of the reference repository (requires push access, so only
-   maintainers can do it). Without that flag, changes remain in the local clone and
-   can be inspected, committed and pushed manually from `.pytest_cache/<hash>`, before
-   next test run resets the clone.
+   `origin/main` of the reference repository (requires push access, so only maintainers
+   can do it). Without that flag, changes remain in the local clone and can be
+   inspected, committed and pushed manually from `.pytest_cache/<hash>`, before next
+   test run resets the clone.
 4. Run the tests again without `--regenerate` to confirm they pass against the new
    references.
 
@@ -79,26 +78,26 @@ output of the current code:
 Generated images are compared with reference images pixel by pixel, using
 `ImageAnalyzer.assert_pixels_match` from `test/assets/assetlib.py`. Images have to have
 the same size, and by default every pixel has to match exactly - rendering of lossless
-formats (PNG, TIFF, BMP, SVG rasterized with `svglib`) is deterministic, so no
-tolerance is needed. For lossy formats (JPEG, WebP) use `tolerance` (maximal difference
-of a single RGBA channel) together with `max_mismatch_ratio` (maximal fraction of
-pixels allowed to exceed the tolerance). Failure message reports the actual mismatch
-ratio and the largest difference found, which helps in choosing sensible limits.
+formats (PNG, TIFF, BMP, SVG rasterized with `svglib`) is deterministic, so no tolerance
+is needed. For lossy formats (JPEG, WebP) use `tolerance` (maximal difference of a
+single RGBA channel) together with `max_mismatch_ratio` (maximal fraction of pixels
+allowed to exceed the tolerance). Failure message reports the actual mismatch ratio and
+the largest difference found, which helps in choosing sensible limits.
 
 When an image test fails, it may be hard to tell what changed from the assertion alone.
 Following flags open images of **failed** tests in the system image viewer:
 
-| Flag                   | Opens                                    |
-| ---------------------- | ---------------------------------------- |
+| Flag                   | Opens                                     |
+| ---------------------- | ----------------------------------------- |
 | `--show-images`        | generated, reference and difference image |
-| `--img-show-generated` | generated image only                     |
-| `--img-show-reference` | reference image only                     |
-| `--img-show-diff`      | difference image only                    |
+| `--img-show-generated` | generated image only                      |
+| `--img-show-reference` | reference image only                      |
+| `--img-show-diff`      | difference image only                     |
 
 ```bash
 pytest -k test_gerber_merge_convert_png --img-show-diff
 ```
 
-Image tests need only Pillow and NumPy; SVG related tests additionally require
-`svglib` and `reportlab` with the `pycairo` backend, which are installed by the
-`image_analysis` dependency group (`uv sync --group=image_analysis`).
+Image tests need only Pillow and NumPy; SVG related tests additionally require `svglib`
+and `reportlab` with the `pycairo` backend, which are installed by the `image_analysis`
+dependency group (`uv sync --group=image_analysis`).
