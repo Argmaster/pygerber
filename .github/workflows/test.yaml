@@ -8,14 +8,14 @@ on:
       - test/**
       - .github/**
       - pyproject.toml
-      - poetry.lock
+      - uv.lock
   pull_request:
     paths:
       - src/**
       - test/**
       - .github/**
       - pyproject.toml
-      - poetry.lock
+      - uv.lock
   schedule:
     - cron: 0 12 * * 6
   workflow_dispatch:
@@ -52,25 +52,22 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4.2.2
 
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v7
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install Poetry
-        run: pip install poetry==1.8.4
-
       - name: Install basic dependencies
-        run: poetry install --no-cache
+        run: uv sync
 
       - name: Prepare environment for all tests
-        run: poetry run poe prepare-test-all
+        run: uv run poe prepare-test-all
 
       - name: Run all tests
-        run: poetry run poe test-all
+        run: uv run poe test-all
 
       - name: Create XML coverage files
-        run: poetry run coverage xml
+        run: uv run coverage xml
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4.6.0
@@ -107,26 +104,22 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4.2.2
 
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4.7.0
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
-          architecture: "x64"
-
-      - name: Install Poetry
-        run: pip install poetry==1.8.4
 
       - name: Install basic dependencies
-        run: poetry install --no-cache
+        run: uv sync
 
       - name: Prepare environment for unit tests
-        run: poetry run poe prepare-test-unit
+        run: uv run poe prepare-test-unit
 
       - name: Run unit tests
-        run: poetry run poe test-unit
+        run: uv run poe test-unit
 
       - name: Create XML coverage files
-        run: poetry run coverage xml
+        run: uv run coverage xml
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4.6.0
@@ -163,26 +156,22 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4.2.2
 
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4.7.0
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
-          architecture: "x64"
-
-      - name: Install Poetry
-        run: pip install poetry==1.8.4
 
       - name: Install basic dependencies
-        run: poetry install --no-cache
+        run: uv sync
 
       - name: Prepare environment for e2e tests
-        run: poetry run poe prepare-test-e2e
+        run: uv run poe prepare-test-e2e
 
       - name: Run e2e tests
-        run: poetry run poe test-e2e
+        run: uv run poe test-e2e
 
       - name: Create XML coverage files
-        run: poetry run coverage xml
+        run: uv run coverage xml
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4.6.0
@@ -215,23 +204,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4.2.2
 
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4.7.0
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
-          architecture: "x64"
-
-      - name: Install Poetry
-        run: pip install poetry==1.8.4
 
       - name: Install basic dependencies
-        run: poetry install --no-cache
+        run: uv sync
 
       - name: Prepare environment for style tests
-        run: poetry run poe prepare-test-style
+        run: uv run poe prepare-test-style
 
       - name: Run style tests
-        run: poetry run poe test-style
+        run: uv run poe test-style
 
   no-extras:
     strategy:
@@ -260,23 +245,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4.2.2
 
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4.7.0
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
-          architecture: "x64"
-
-      - name: Install Poetry
-        run: pip install poetry==1.8.4
 
       - name: Install basic dependencies
-        run: poetry install --no-cache
+        run: uv sync
 
       - name: Prepare environment for no extras tests
-        run: poetry run poe prepare-test-all
+        run: uv run poe prepare-test-no-extras
 
       - name: Run tests without extras
-        run: poetry run poe test-no-extras
+        run: uv run poe test-no-extras
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4.6.0
@@ -302,20 +283,16 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4.7.0
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
-          architecture: "x64"
-
-      - name: Install Poetry
-        run: pip install poetry==1.8.4
 
       - name: Install base dependencies
-        run: poetry install --no-cache
+        run: uv sync
 
       - name: Prepare environment for docs deploy
-        run: poetry run poe prepare-deploy-docs
+        run: uv run poe prepare-deploy-docs
 
       - name: Configure Git
         run: |
@@ -323,4 +300,4 @@ jobs:
           git config user.email argmaster.world@gmail.com
 
       - name: Deploy documentation
-        run: poetry run mkdocs build
+        run: uv run mkdocs build

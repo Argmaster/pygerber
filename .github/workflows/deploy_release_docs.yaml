@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python-version: ["3.8.18"]
+        python-version: ["3.8"]
 
     runs-on: ${{ matrix.os }}
 
@@ -28,19 +28,16 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v7
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install Poetry
-        run: pip install poetry==1.8.4
-
       - name: Install base dependencies
-        run: poetry install --no-cache
+        run: uv sync
 
       - name: Prepare environment for docs deploy
-        run: poetry run poe prepare-deploy-docs
+        run: uv run poe prepare-deploy-docs
 
       - name: Configure Git
         run: |
@@ -48,4 +45,4 @@ jobs:
           git config user.email argmaster.world@gmail.com
 
       - name: Deploy documentation
-        run: poetry run python -m scripts.deploy_docs
+        run: uv run python -m scripts.deploy_docs

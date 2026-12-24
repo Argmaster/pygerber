@@ -4,26 +4,12 @@
 
 This project uses `Python` programming language and requires at least python `3.8` in
 development and production environment to function. During development, PyGerber relies
-on [poetr](https://pypi.org/project/poetry/) for dependency management, creation of
-development virtual environment and packaging. To work on PyGerber, you will need to
-install poetry on your system. You can find official poetry installation guidelines
-[here](https://python-poetry.org/docs/#installation). We recommend installing poetry
-globally, unless on linux distribution, in such case distribution native approach should
-be taken, usually with distribution specific package manager.
+on [uv](https://docs.astral.sh/uv/) for dependency management, creation of development
+virtual environment and packaging. To work on PyGerber, you will need to install uv on
+your system. You can find official uv installation guidelines
+[here](https://docs.astral.sh/uv/getting-started/installation/).
 
-To install poetry globally you can use `pip` (or any other PyPI compatible package
-manager) in terminal:
-
-```
-pip install poetry
-```
-
-!!! warning
-
-    Make sure you are installing latest version of poetry, or at least `>=1.8` as in the
-    past poetry had minor issues with stability during installation of dependencies.
-
-After installing poetry, if you haven't already, clone the repository with
+After installing uv, if you haven't already, clone the repository with
 
 ```
 git clone https://github.com/Argmaster/pygerber
@@ -32,22 +18,15 @@ git clone https://github.com/Argmaster/pygerber
 and navigate to project root directory. Once there, use:
 
 ```
-poetry shell
+uv sync --all-extras --group=docs --group=style
 ```
 
-to create a development virtual environment and enter a shell with virtual environment
-activated. Virtual environment will be indicated by terminal prompt prefix
-`(pygerber-pyX.Y)`, (where `X.Y` is python version).
-
-Afterwards you can start process of installation of development dependencies. Use:
-
-```
-poetry install --sync --extras=all --with=docs,style
-```
-
-To install all dependencies, including optional ones. Every time you perform a
-`git pull` or change a branch, you should run this command again to make sure you have
-the correct versions of dependencies.
+to create a development virtual environment (`.venv`) and install all dependencies,
+including optional ones. Every time you perform a `git pull` or change a branch, you
+should run this command again to make sure you have the correct versions of
+dependencies. To activate the virtual environment use `.venv\Scripts\activate` on
+Windows or `source .venv/bin/activate` on Linux and macOS, or prefix commands with
+`uv run`.
 
 ## Git hooks
 
@@ -63,8 +42,8 @@ poe install-hooks
 
 !!! warning
 
-    Don't confuse `poe` with `poetry`, `poe` is a command line tool for running simple
-    sequences of commands while `poetry` is a package manager and virtual environment
+    Don't confuse `poe` with `uv`, `poe` is a command line tool for running simple
+    sequences of commands while `uv` is a package manager and virtual environment
     manager.
 
 You can check if your hooks were setup correctly by running:
@@ -76,7 +55,7 @@ poe test-style
 Here is reference output of `poe test-style`:
 
 > ```
-> Poe => poetry run pre-commit run --all-files -v
+> Poe => uv run pre-commit run --all-files -v
 > prettier.................................................................Passed
 > - hook id: prettier
 > - duration: 0.83s
@@ -134,6 +113,6 @@ Here is reference output of `poe test-style`:
 > - hook id: mypy
 > - duration: 15.95s
 >
-> Poe => poetry run mypy --config-file=pyproject.toml src/pygerber/ test/
+> Poe => uv run mypy --config-file=pyproject.toml src/pygerber/ test/
 > Success: no issues found in 279 source files
 > ```
