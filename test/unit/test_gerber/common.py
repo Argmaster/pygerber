@@ -266,7 +266,7 @@ class JsonWalker:
             return cast("T", self.on_bool(data))
 
         if data is None:
-            return self.on_none(data)  # type: ignore[unreachable, no-any-return, func-returns-value]
+            return self.on_none(data)  # type: ignore[unreachable, no-any-return, func-returns-value, return-value, unused-ignore]
 
         raise TypeError(type(data))
 

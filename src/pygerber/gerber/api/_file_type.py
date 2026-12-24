@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 from enum import Enum, unique
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, Union
 
 from pygerber.vm.types.style import Style
 
@@ -181,4 +181,4 @@ GERBER_EXTENSION_TO_FILE_TYPE_MAPPING: Dict[str, FileTypeEnum] = {
     ".gbp": FileTypeEnum.PASTE,
 }
 
-COLOR_MAP_T = "Dict[FileTypeEnum | CustomFileType, Style]"
+COLOR_MAP_T = Dict[Union[FileTypeEnum, CustomFileType], Style]

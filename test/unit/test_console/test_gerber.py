@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 
+import numpy as np
 import pytest
 from click.testing import CliRunner
 from PIL import Image
@@ -390,11 +391,10 @@ def test_gerber_merge_convert_png_style_override() -> None:
         logging.debug(result.output)
         assert result.exit_code == 0
 
-        image = Image.open(temp_path / "output.png").convert("RGBA")
+        image = np.array(Image.open(temp_path / "output.png").convert("RGBA"))
+        opaque_pixels = image[image[..., 3] == OPAQUE_ALPHA]
         opaque_colors = {
-            color[:3]
-            for _, color in image.getcolors(maxcolors=2**24)
-            if color[3] == OPAQUE_ALPHA
+            tuple(int(v) for v in px[:3]) for px in np.unique(opaque_pixels, axis=0)
         }
         assert opaque_colors == {(255, 0, 0)}
 
