@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../images/pygerber.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -3051,6 +3051,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/pygerber/gerber/api/_file_type.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _file_type
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/pygerber/gerber/api/_gerber_file.html" class="md-nav__link">
         
   
@@ -3087,6 +3115,34 @@
     
   
     _gerber_job_file
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/pygerber/gerber/api/_maps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _maps
   
 
     
@@ -10139,33 +10195,35 @@ top most, usually silk screen, will not be obscured by any layer. Here is an exa
 <span class="normal"><a href="#__codelineno-0-22">22</a></span>
 <span class="normal"><a href="#__codelineno-0-23">23</a></span>
 <span class="normal"><a href="#__codelineno-0-24">24</a></span>
-<span class="normal"><a href="#__codelineno-0-25">25</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pygerber.examples</span><span class="w"> </span><span class="kn">import</span> <span class="nc">ExamplesEnum</span><span class="p">,</span> <span class="nf">load_example</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pygerber.gerber.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">CompositeView</span><span class="p">,</span> <span class="nc">GerberFile</span><span class="p">,</span> <span class="nc">FileTypeEnum</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a>
+<span class="normal"><a href="#__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#__codelineno-0-26">26</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pygerber.examples</span><span class="w"> </span><span class="kn">import</span> <span class="nc">ExamplesEnum</span><span class="p">,</span> <span class="nf">load_example</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pygerber.gerber.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">CompositeView</span><span class="p">,</span> <span class="nc">GerberFile</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pygerber.gerber.api._file_type</span><span class="w"> </span><span class="kn">import</span> <span class="nc">FileTypeEnum</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="n">project</span> <span class="o">=</span> <span class="n">CompositeView</span><span class="p">(</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a>    <span class="p">[</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a>        <span class="nc">GerberFile</span><span class="o">.</span><span class="nf">from_str</span><span class="p">(</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a>            <span class="nf">load_example</span><span class="p">(</span><span class="nc">ExamplesEnum</span><span class="o">.</span><span class="n">simple_2layer_F_Cu</span><span class="p">),</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a>            <span class="nc">FileTypeEnum</span><span class="o">.</span><span class="n">COPPER</span><span class="p">,</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10"></a>        <span class="p">),</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11"></a>        <span class="nc">GerberFile</span><span class="o">.</span><span class="nf">from_str</span><span class="p">(</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12"></a>            <span class="nf">load_example</span><span class="p">(</span><span class="nc">ExamplesEnum</span><span class="o">.</span><span class="n">simple_2layer_F_Mask</span><span class="p">),</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13"></a>            <span class="nc">FileTypeEnum</span><span class="o">.</span><span class="n">MASK</span><span class="p">,</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14"></a>        <span class="p">),</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15"></a>        <span class="nc">GerberFile</span><span class="o">.</span><span class="nf">from_str</span><span class="p">(</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16"></a>            <span class="nf">load_example</span><span class="p">(</span><span class="nc">ExamplesEnum</span><span class="o">.</span><span class="n">simple_2layer_F_Paste</span><span class="p">),</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17"></a>            <span class="nc">FileTypeEnum</span><span class="o">.</span><span class="n">PASTE</span><span class="p">,</span>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18"></a>        <span class="p">),</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19"></a>        <span class="nc">GerberFile</span><span class="o">.</span><span class="nf">from_str</span><span class="p">(</span>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20"></a>            <span class="nf">load_example</span><span class="p">(</span><span class="nc">ExamplesEnum</span><span class="o">.</span><span class="n">simple_2layer_F_Silkscreen</span><span class="p">),</span>
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21"></a>            <span class="nc">FileTypeEnum</span><span class="o">.</span><span class="n">SILK</span><span class="p">,</span>
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22"></a>        <span class="p">),</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23"></a>    <span class="p">],</span>
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24"></a><span class="p">)</span>
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25"></a><span class="nb">print</span><span class="p">(</span><span class="n">project</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="n">project</span> <span class="o">=</span> <span class="n">CompositeView</span><span class="p">(</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a>    <span class="p">[</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a>        <span class="nc">GerberFile</span><span class="o">.</span><span class="nf">from_str</span><span class="p">(</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a>            <span class="nf">load_example</span><span class="p">(</span><span class="nc">ExamplesEnum</span><span class="o">.</span><span class="n">simple_2layer_F_Cu</span><span class="p">),</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10"></a>            <span class="nc">FileTypeEnum</span><span class="o">.</span><span class="n">COPPER</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11"></a>        <span class="p">),</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12"></a>        <span class="nc">GerberFile</span><span class="o">.</span><span class="nf">from_str</span><span class="p">(</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13"></a>            <span class="nf">load_example</span><span class="p">(</span><span class="nc">ExamplesEnum</span><span class="o">.</span><span class="n">simple_2layer_F_Mask</span><span class="p">),</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14"></a>            <span class="nc">FileTypeEnum</span><span class="o">.</span><span class="n">MASK</span><span class="p">,</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15"></a>        <span class="p">),</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16"></a>        <span class="nc">GerberFile</span><span class="o">.</span><span class="nf">from_str</span><span class="p">(</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17"></a>            <span class="nf">load_example</span><span class="p">(</span><span class="nc">ExamplesEnum</span><span class="o">.</span><span class="n">simple_2layer_F_Paste</span><span class="p">),</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18"></a>            <span class="nc">FileTypeEnum</span><span class="o">.</span><span class="n">PASTE</span><span class="p">,</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19"></a>        <span class="p">),</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20"></a>        <span class="nc">GerberFile</span><span class="o">.</span><span class="nf">from_str</span><span class="p">(</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21"></a>            <span class="nf">load_example</span><span class="p">(</span><span class="nc">ExamplesEnum</span><span class="o">.</span><span class="n">simple_2layer_F_Silkscreen</span><span class="p">),</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22"></a>            <span class="nc">FileTypeEnum</span><span class="o">.</span><span class="n">SILK</span><span class="p">,</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23"></a>        <span class="p">),</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24"></a>    <span class="p">],</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25"></a><span class="p">)</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">project</span><span class="p">)</span>
 </span></code></pre></div></td></tr></table></div>
-<div class="language-text highlight"><span class="filename">$ python create_project.py</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>CompositeView((GerberFile(source=&#39;@string&#39;, sha256=&#39;415f75c8fb8ffa30a1c272241e1048186af9d686cc58588c96af859acffc3f0e&#39;), GerberFile(source=&#39;@string&#39;, sha256=&#39;f6cf84f51a7330d9195ea53164e4db7bac0415db5780df3f53e1d2986c85c725&#39;), GerberFile(source=&#39;@string&#39;, sha256=&#39;0957b0e6c778e58507ba848249589bcbfba3a2b7e28c65ab5f07fe08f154d52a&#39;), GerberFile(source=&#39;@string&#39;, sha256=&#39;66e189271f75224c5aa37e1ecf716e0a90f28560f54a49861b21420133c3c530&#39;)))
+<div class="language-text highlight"><span class="filename">$ python create_project.py</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>CompositeView((GerberFile(source=&lt;SourceType.String: &#39;@string&#39;&gt;, sha256=&#39;415f75c8fb8ffa30a1c272241e1048186af9d686cc58588c96af859acffc3f0e&#39;), GerberFile(source=&lt;SourceType.String: &#39;@string&#39;&gt;, sha256=&#39;f6cf84f51a7330d9195ea53164e4db7bac0415db5780df3f53e1d2986c85c725&#39;), GerberFile(source=&lt;SourceType.String: &#39;@string&#39;&gt;, sha256=&#39;0957b0e6c778e58507ba848249589bcbfba3a2b7e28c65ab5f07fe08f154d52a&#39;), GerberFile(source=&lt;SourceType.String: &#39;@string&#39;&gt;, sha256=&#39;66e189271f75224c5aa37e1ecf716e0a90f28560f54a49861b21420133c3c530&#39;)))
 </span></code></pre></div>
 <h2 id="rendering-raster-images">Rendering raster images<a class="headerlink" href="#rendering-raster-images" title="Anchor link to this section for reference">&para;</a></h2>
 <p>Image rendering API of <code>CompositeView</code> object is similar to rendering API of
@@ -10335,7 +10393,7 @@ object returned by <code>render_with_pillow()</code> method.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "navigation.tracking", "navigation.sections", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "header.autohide"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../js/extra.js"></script>
       

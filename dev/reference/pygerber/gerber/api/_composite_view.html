@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../../../images/pygerber.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -3111,6 +3111,34 @@
   
   
     <li class="md-nav__item">
+      <a href="_file_type.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _file_type
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="_gerber_file.html" class="md-nav__link">
         
   
@@ -3147,6 +3175,34 @@
     
   
     _gerber_job_file
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="_maps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _maps
   
 
     
@@ -10375,7 +10431,7 @@ top of previous.</p>
   </span>
 
 <a href="#pygerber.gerber.api._composite_view.CompositeView.files" class="headerlink" title="Anchor link to this section for reference">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">files</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#tuple">tuple</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="pygerber.gerber.api._gerber_file.GerberFile" href="_gerber_file.html#pygerber.gerber.api._gerber_file.GerberFile">GerberFile</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">files</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple">tuple</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="pygerber.gerber.api._gerber_file.GerberFile" href="_gerber_file.html#pygerber.gerber.api._gerber_file.GerberFile">GerberFile</a></span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -10395,12 +10451,15 @@ top of previous.</p>
 
 
 <a href="#pygerber.gerber.api._composite_view.CompositeView.set_color_map" class="headerlink" title="Anchor link to this section for reference">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">set_color_map</span><span class="p">(</span><span class="n">color_map</span><span class="p">:</span> <span class="n"><span title="pygerber.gerber.api._enums.COLOR_MAP_T">COLOR_MAP_T</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" title="typing_extensions.Self" href="https://typing-extensions.readthedocs.io/en/latest/index.html#typing_extensions.Self">Self</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">set_color_map</span><span class="p">(</span><span class="n">color_map</span><span class="p">:</span> <span class="n"><span title="pygerber.gerber.api._file_type.COLOR_MAP_T">COLOR_MAP_T</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" title="typing_extensions.Self" href="https://typing-extensions.readthedocs.io/en/latest/index.html#typing_extensions.Self">Self</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
         <p>Set color map for all files.</p>
+<p>Color map can be changed at any time before calling one of <code>render_*</code> functions.
+Color map will not take effect for any files that have dedicated
+<code>override_style</code> options set.</p>
 
     </div>
 
@@ -10414,7 +10473,7 @@ top of previous.</p>
 
 
 <a href="#pygerber.gerber.api._composite_view.CompositeView.render_with_pillow" class="headerlink" title="Anchor link to this section for reference">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">render_with_pillow</span><span class="p">(</span><span class="n">dpmm</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="pygerber.gerber.api._composite_view.CompositePillowImage" href="#pygerber.gerber.api._composite_view.CompositePillowImage">CompositePillowImage</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">render_with_pillow</span><span class="p">(</span><span class="n">dpmm</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="pygerber.gerber.api._composite_view.CompositePillowImage" href="#pygerber.gerber.api._composite_view.CompositePillowImage">CompositePillowImage</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -10526,7 +10585,7 @@ top of previous.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["content.action.edit", "navigation.tracking", "navigation.sections", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "header.autohide"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../../../js/extra.js"></script>
       

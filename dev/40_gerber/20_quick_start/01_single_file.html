@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../images/pygerber.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -3101,6 +3101,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../reference/pygerber/gerber/api/_file_type.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _file_type
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../reference/pygerber/gerber/api/_gerber_file.html" class="md-nav__link">
         
   
@@ -3137,6 +3165,34 @@
     
   
     _gerber_job_file
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/pygerber/gerber/api/_maps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _maps
   
 
     
@@ -10262,10 +10318,17 @@ file location.</p>
 )parameter which can be used to explicitly set file type (e.g. copper, silkscreen). If
 this parameter is not set, by default PyGerber will try to guess file type based on file
 extension and/or
-<a href="https://www.ucamco.com/files/downloads/file_en/456/gerber-layer-format-specification-revision-2022-02_en.pdf#page=125">file attributes</a>.</p>
+<a href="https://www.ucamco.com/files/downloads/file_en/456/gerber-layer-format-specification-revision-2022-02_en.pdf#page=125">file attributes</a>.
+The factory methods also accept keyword-only <code>default_style</code> and <code>color_map</code> options.
+<code>default_style</code> selects the style used by Pillow rendering and defaults to
+<code>Style.presets.DEBUG_1_ALPHA</code>. <code>color_map</code> selects the map used to resolve styles from
+file types.</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p>File type affects color of rendered image if color scheme is not explicitly set.</p>
+<p>For Shapely rendering, file type and the color map determine the style when no
+<code>style</code> is passed to the render method. For Pillow rendering, <code>default_style</code> takes
+precedence over the <code>style</code> argument; pass <code>default_style=None</code> to use the render
+method's <code>style</code> or resolve the style from file type and color map.</p>
 </div>
 <h2 id="configuring-gerberfile-object">Configuring <code>GerberFile</code> object<a class="headerlink" href="#configuring-gerberfile-object" title="Anchor link to this section for reference">&para;</a></h2>
 <p>Once you have <code>GerberFile</code> object created, you can use PyGerber features exposed as
@@ -10400,16 +10463,18 @@ implementation performs actual boolean operations on geometry, therefore resulti
 cleaner geometry which can be used to create 3D models, for example in blender.</p>
 </div>
 <h3 id="image-colors">Image colors<a class="headerlink" href="#image-colors" title="Anchor link to this section for reference">&para;</a></h3>
-<p>There are three ways to change color of image created with <code>render_with_*()</code> methods.</p>
-<p>First way is to explicitly pass <code>Style</code> instance as <code>style</code> parameter to
-<code>render_with_*()</code> method. Style class offers predefined styles which can be accessed by
-<code>Style.presets.&lt;preset-name&gt;</code>.</p>
-<p>Second way is to change Gerber file type. File type can be deduced automatically but
-also can be explicitly set in <code>GerberFile</code> factory method (<code>from_str</code>, <code>from_file</code>
-etc.). File type will be mapped to specific <code>Style</code> based on color map.</p>
-<p>Third way is to change what color map is used to convert file types to styles. This can
-be achieved with <code>set_color_map()</code>, but for more details on how to specify custom color
-maps see <a href="10_custom_color_maps.html">Custom color maps</a>.</p>
+<p>Style selection depends on the rendering backend and the <code>GerberFile</code> configuration.</p>
+<p>For Pillow rendering, <code>default_style</code> supplied when creating the <code>GerberFile</code> takes
+precedence over the <code>style</code> parameter of <code>render_with_pillow()</code>. Set
+<code>default_style=None</code> to use that render parameter, or to let file type and the color map
+determine the style when <code>style</code> is omitted.</p>
+<p>For Shapely rendering, pass a <code>Style</code> instance as the <code>style</code> parameter to
+<code>render_with_shapely()</code>. If omitted, the file type is mapped to a style using the
+configured color map. File type can be inferred automatically or explicitly set in a
+<code>GerberFile</code> factory method (<code>from_str</code>, <code>from_file</code>, etc.).</p>
+<p>The color map can be supplied when creating the <code>GerberFile</code> or changed later with
+<code>set_color_map()</code>. For details on creating custom color maps, see
+<a href="10_custom_color_maps.html">Custom color maps</a>.</p>
 <h2 id="formatting-gerber-file">Formatting Gerber file<a class="headerlink" href="#formatting-gerber-file" title="Anchor link to this section for reference">&para;</a></h2>
 <p><code>GerberFile</code> object exposes
 <a href="../../reference/pygerber/gerber/api/__init__.html#pygerber.gerber.api.GerberFile.format"><code>format()</code></a>
@@ -10536,7 +10601,7 @@ out <a href="02_multi_file.html">Multi file project</a>.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "navigation.tracking", "navigation.sections", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "header.autohide"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../js/extra.js"></script>
       
