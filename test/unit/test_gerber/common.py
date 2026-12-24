@@ -23,9 +23,7 @@ from typing import (
 import pytest
 from PIL import Image, ImageDraw
 
-from pygerber.gerber.api._maps import (
-    GERBER_EXTENSION_TO_FILE_TYPE_MAPPING,
-)
+from pygerber.gerber.api._file_type import GERBER_EXTENSION_TO_FILE_TYPE_MAPPING
 from test.assets.reference.pygerber.console import THIS_DIRECTORY as ASSETS_DIRECTORY
 
 if TYPE_CHECKING:

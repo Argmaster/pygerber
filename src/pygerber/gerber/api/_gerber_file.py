@@ -407,7 +407,7 @@ class GerberFile:
         *,
         file_type: FileTypeEnum | CustomFileType = FileTypeEnum.UNDEFINED,
         source_type_or_path: SourceType | Path = SourceType.String,
-        default_style: Style = Style.presets.DEBUG_1_ALPHA,
+        default_style: Optional[Style] = Style.presets.DEBUG_1_ALPHA,
         color_map: COLOR_MAP_T = DEFAULT_ALPHA_COLOR_MAP,
     ) -> None:
         self._source_code = source_code
@@ -445,7 +445,7 @@ class GerberFile:
         file_path: str | Path,
         file_type: FileTypeEnum = FileTypeEnum.INFER,
         *,
-        default_style: Style = Style.presets.DEBUG_1_ALPHA,
+        default_style: Optional[Style] = Style.presets.DEBUG_1_ALPHA,
         color_map: COLOR_MAP_T = DEFAULT_ALPHA_COLOR_MAP,
     ) -> Self:
         """Initialize object with Gerber source code loaded from file on disk.
@@ -493,7 +493,7 @@ class GerberFile:
         source_code: str,
         file_type: FileTypeEnum = FileTypeEnum.INFER,
         *,
-        default_style: Style = Style.presets.DEBUG_1_ALPHA,
+        default_style: Optional[Style] = Style.presets.DEBUG_1_ALPHA,
         color_map: COLOR_MAP_T = DEFAULT_ALPHA_COLOR_MAP,
     ) -> Self:
         """Initialize GerberFile object with Gerber source code from string.
@@ -532,7 +532,7 @@ class GerberFile:
         buffer: TextIO,
         file_type: FileTypeEnum = FileTypeEnum.INFER,
         *,
-        default_style: Style = Style.presets.DEBUG_1_ALPHA,
+        default_style: Optional[Style] = Style.presets.DEBUG_1_ALPHA,
         color_map: COLOR_MAP_T = DEFAULT_ALPHA_COLOR_MAP,
     ) -> Self:
         """Initialize object with Gerber source code from readable buffer.

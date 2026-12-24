@@ -151,7 +151,7 @@ class GerberJobFile(_ModelType):
         bottom: dict[FileTypeEnum, GerberFile] = {}
         inner: dict[str, dict[FileTypeEnum, GerberFile]] = {}
 
-        all_layers: list[GerberFile] = []
+        all_layers: list[tuple[FileTypeEnum, GerberFile]] = []
 
         layer_identifier_regex = re.compile(r"L([0-9]+)")
 
@@ -166,7 +166,7 @@ class GerberJobFile(_ModelType):
             )
 
             if file_type == FileTypeEnum.PROFILE:
-                all_layers.append(gerber_file)
+                all_layers.append((file_type, gerber_file))
                 continue
 
             if "TOP" in split_file_function:
@@ -190,12 +190,12 @@ class GerberJobFile(_ModelType):
             else:
                 logging.warning("Could not determine layer for file %s", file.path)
 
-        for file in all_layers:
-            top[file.file_type] = file
-            bottom[file.file_type] = file
+        for file_type, file in all_layers:
+            top[file_type] = file
+            bottom[file_type] = file
 
             for inner_layer in inner.values():
-                inner_layer[file.file_type] = file
+                inner_layer[file_type] = file
 
         def extract_and_sort_files(
             file_map: dict[FileTypeEnum, GerberFile],

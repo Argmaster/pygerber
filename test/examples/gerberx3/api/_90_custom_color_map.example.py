@@ -2,13 +2,13 @@ from pygerber.gerber.api import GerberFile
 
 from pygerber.examples import ExamplesEnum, load_example
 from pygerber.gerber.api import Color, Style
-from pygerber.gerber.api._file_type import FileTypeEnum
+from pygerber.gerber.api._file_type import COLOR_MAP_T, FileTypeEnum
 
 
 # Define a custom color map as a dictionary. We dont have to map all file types, only
 # the ones we need. There is no fallback mechanism though, so if you miss a file type
 # that you need during rendering, KeyError will be raised.
-my_color_map = {
+my_color_map: COLOR_MAP_T = {
     FileTypeEnum.COPPER: Style(
         background=Color.from_rgba(0, 0, 0, 255),
         foreground=Color.from_rgba(200, 20, 20, 255),

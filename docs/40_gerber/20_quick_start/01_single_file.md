@@ -151,9 +151,9 @@ format using `save()` method
 Style selection depends on the rendering backend and the `GerberFile` configuration.
 
 For Pillow rendering, `default_style` supplied when creating the `GerberFile` takes
-precedence over the `style` parameter of `render_with_pillow()`. Set `default_style=None`
-to use that render parameter, or to let file type and the color map determine the style
-when `style` is omitted.
+precedence over the `style` parameter of `render_with_pillow()`. Set
+`default_style=None` to use that render parameter, or to let file type and the color map
+determine the style when `style` is omitted.
 
 For Shapely rendering, pass a `Style` instance as the `style` parameter to
 `render_with_shapely()`. If omitted, the file type is mapped to a style using the

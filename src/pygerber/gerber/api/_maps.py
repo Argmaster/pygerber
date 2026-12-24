@@ -1,26 +1,10 @@
 from __future__ import annotations
 
-from typing import Dict, TypeAlias
-
-from pygerber.gerber.api._file_type import FileTypeEnum
+from pygerber.gerber.api._file_type import (
+    COLOR_MAP_T,
+    FileTypeEnum,
+)
 from pygerber.vm.types.style import Style
-
-GERBER_EXTENSION_TO_FILE_TYPE_MAPPING: Dict[str, FileTypeEnum] = {
-    ".grb": FileTypeEnum.INFER_FROM_ATTRIBUTES,
-    ".gbr": FileTypeEnum.INFER_FROM_ATTRIBUTES,
-    ".gto": FileTypeEnum.SILK,
-    ".gbo": FileTypeEnum.SILK,
-    ".gpt": FileTypeEnum.PADS,
-    ".gpb": FileTypeEnum.PADS,
-    ".gts": FileTypeEnum.SOLDERMASK,
-    ".gbs": FileTypeEnum.SOLDERMASK,
-    ".gtl": FileTypeEnum.COPPER,
-    ".gbl": FileTypeEnum.COPPER,
-    ".gtp": FileTypeEnum.PASTE,
-    ".gbp": FileTypeEnum.PASTE,
-}
-
-COLOR_MAP_T: TypeAlias = Dict[FileTypeEnum, Style]
 
 DEFAULT_COLOR_MAP: COLOR_MAP_T = {
     FileTypeEnum.COPPER: Style.presets.COPPER,
