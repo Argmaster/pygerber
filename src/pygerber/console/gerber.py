@@ -145,7 +145,9 @@ def png(
 ) -> None:
     """Convert Gerber image file to PNG image."""
     style_obj = _sanitize_style(style, foreground, background)
-    file = GerberFile.from_file(source, file_type=FileTypeEnum(file_type.upper()))
+    file = GerberFile.from_file(
+        source, file_type=FileTypeEnum(file_type.upper()), default_style=None
+    )
 
     if implementation.lower() == "pillow":
         result = file.render_with_pillow(style_obj, dpmm)
@@ -232,7 +234,9 @@ def jpeg(  # noqa: PLR0913
 ) -> None:
     """Convert Gerber image file to JPEG image."""
     style_obj = _sanitize_style(style, foreground, background)
-    file = GerberFile.from_file(source, file_type=FileTypeEnum(file_type.upper()))
+    file = GerberFile.from_file(
+        source, file_type=FileTypeEnum(file_type.upper()), default_style=None
+    )
 
     if implementation.lower() == "pillow":
         result = file.render_with_pillow(style_obj, dpmm)
@@ -300,7 +304,9 @@ def tiff(  # noqa: PLR0913
 ) -> None:
     """Convert Gerber image file to TIFF image."""
     style_obj = _sanitize_style(style, foreground, background)
-    file = GerberFile.from_file(source, file_type=FileTypeEnum(file_type.upper()))
+    file = GerberFile.from_file(
+        source, file_type=FileTypeEnum(file_type.upper()), default_style=None
+    )
 
     if implementation.lower() == "pillow":
         result = file.render_with_pillow(style_obj, dpmm)
@@ -337,7 +343,9 @@ def bmp(
 ) -> None:
     """Convert Gerber image file to BMP image."""
     style_obj = _sanitize_style(style, foreground, background)
-    file = GerberFile.from_file(source, file_type=FileTypeEnum(file_type.upper()))
+    file = GerberFile.from_file(
+        source, file_type=FileTypeEnum(file_type.upper()), default_style=None
+    )
 
     if implementation.lower() == "pillow":
         result = file.render_with_pillow(style_obj, dpmm)
@@ -388,7 +396,9 @@ def webp(  # noqa: PLR0913
 ) -> None:
     """Convert Gerber image file to WEBP image."""
     style_obj = _sanitize_style(style, foreground, background)
-    file = GerberFile.from_file(source, file_type=FileTypeEnum(file_type.upper()))
+    file = GerberFile.from_file(
+        source, file_type=FileTypeEnum(file_type.upper()), default_style=None
+    )
 
     if implementation.lower() == "pillow":
         result = file.render_with_pillow(style_obj, dpmm)
@@ -420,7 +430,9 @@ if is_shapely_available():
     ) -> None:
         """Convert Gerber image file to SVG image."""
         style_obj = _sanitize_style(style, foreground, background)
-        file = GerberFile.from_file(source, file_type=FileTypeEnum(file_type.upper()))
+        file = GerberFile.from_file(
+            source, file_type=FileTypeEnum(file_type.upper()), default_style=None
+        )
 
         if implementation.lower() == "shapely":
             result = file.render_with_shapely(style_obj)
@@ -514,11 +526,17 @@ def merge_convert() -> None:
 @_get_output_file_option("output.png")
 @_get_dpmm_option()
 @_get_file_type_option()
+@_get_style_option()
+@_get_foreground_option()
+@_get_background_option()
 @_get_raster_implementation_option("pillow")
 def merge_convert_png(
     sources: str,
     output: str,
     file_type: str,
+    style: Optional[str],
+    foreground: Optional[str],
+    background: Optional[str],
     dpmm: int,
     implementation: str,
 ) -> None:
@@ -529,8 +547,11 @@ def merge_convert_png(
 
     SOURCES - paths to files which are supposed to be rendered and merged.
     """
+    style_obj = _sanitize_style(style, foreground, background)
     view = CompositeView(
-        GerberFile.from_file(source, file_type=FileTypeEnum(file_type.upper()))
+        GerberFile.from_file(
+            source, file_type=FileTypeEnum(file_type.upper()), default_style=style_obj
+        )
         for source in sources
     )
 
@@ -548,11 +569,17 @@ def merge_convert_png(
 @_get_output_file_option("output.jpg")
 @_get_dpmm_option()
 @_get_file_type_option()
+@_get_style_option()
+@_get_foreground_option()
+@_get_background_option()
 @_get_raster_implementation_option("pillow")
 def merge_convert_jpeg(
     sources: str,
     output: str,
     file_type: str,
+    style: Optional[str],
+    foreground: Optional[str],
+    background: Optional[str],
     dpmm: int,
     implementation: str,
 ) -> None:
@@ -563,8 +590,11 @@ def merge_convert_jpeg(
 
     SOURCES - paths to files which are supposed to be rendered and merged.
     """
+    style_obj = _sanitize_style(style, foreground, background)
     view = CompositeView(
-        GerberFile.from_file(source, file_type=FileTypeEnum(file_type.upper()))
+        GerberFile.from_file(
+            source, file_type=FileTypeEnum(file_type.upper()), default_style=style_obj
+        )
         for source in sources
     )
 

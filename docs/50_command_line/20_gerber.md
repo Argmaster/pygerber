@@ -51,6 +51,44 @@ For vector images, you can convert Gerber files to SVG format:
 pygerber gerber convert svg "my_gerber_file.gbr" -o "output.svg"
 ```
 
+### Colors
+
+By default, colors are selected based on the type (function) of the Gerber file, so
+copper, solder mask, silkscreen and other layers are rendered with different colors. The
+type is inferred from the file extension (e.g. `.gtl`, `.gts`, `.gto`) or from the
+`.FileFunction` file attribute. If inference gives wrong result, you can select the type
+manually with `-t`/`--file-type`, for example `-t COPPER`. Files of unrecognized type
+are rendered with a neutral debug style.
+
+To ignore file type and force specific colors, use `-s`/`--style` to pick one of the
+predefined styles:
+
+```bash
+pygerber gerber convert png "my_gerber_file.gbr" -o "output.png" -s copper_alpha
+```
+
+For arbitrary colors use `-s CUSTOM` together with `-f`/`--foreground` and
+`-b`/`--background` options, which accept colors in hex format:
+
+```bash
+pygerber gerber convert png "my_gerber_file.gbr" -o "output.png" -s CUSTOM -f "#B87333" -b "#00000000"
+```
+
+## Merging multiple files
+
+Multiple Gerber files, e.g. layers of a single PCB, can be rendered and stacked into a
+single image with `merge-convert` commands. Files are drawn from first to last, so the
+first file is the bottom-most layer:
+
+```bash
+pygerber gerber merge-convert png "board-Cu.gbr" "board-Mask.gbr" "board-Silkscreen.gbr" -o "output.png"
+```
+
+Each file is colored according to its own detected type, as described in
+[Colors](#colors). The `-t`/`--file-type` option applies to all files at once, and
+`-s`/`--style` (with `-f` and `-b` for `CUSTOM`) forces the same style for all of them.
+JPEG output is available with `pygerber gerber merge-convert jpeg`.
+
 Technically each conversion command supports selection of implementation of the
 rendering engine, but currently there is only one raster and one vector engine
 available.

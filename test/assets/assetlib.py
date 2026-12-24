@@ -381,6 +381,30 @@ class Analyzer:
     """Generic base class for analyzing assets for testing purposes."""
 
 
+IMAGE_COMPARISONS: list[tuple[Image.Image, Image.Image]] = []
+"""(reference, generated) image pairs compared during the current test."""
+
+
+def make_difference_image(reference: Image.Image, other: Image.Image) -> Image.Image:
+    """Create image showing absolute per-pixel difference of two images."""
+    from PIL import ImageChops
+
+    ref = reference.convert("RGBA")
+    oth = other.convert("RGBA")
+    size = (max(ref.width, oth.width), max(ref.height, oth.height))
+
+    def pad(img: Image.Image) -> Image.Image:
+        canvas = Image.new("RGBA", size, (0, 0, 0, 0))
+        canvas.paste(img, (0, 0))
+        return canvas
+
+    diff = ImageChops.difference(pad(ref), pad(oth))
+    r, g, b, a = diff.split()
+    # Alpha differences are made visible too, but the result is always opaque.
+    merged = ImageChops.lighter(ImageChops.lighter(r, g), ImageChops.lighter(b, a))
+    return ImageChops.invert(merged).convert("RGB")
+
+
 class ImageAnalyzer:
     """Analyzer for image assets."""
 
@@ -393,6 +417,7 @@ class ImageAnalyzer:
         """Compare the histograms of two color images."""
         import cv2
 
+        IMAGE_COMPARISONS.append((self.reference, other))
         if method is None:
             method = cv2.HISTCMP_CORREL
 
@@ -421,6 +446,7 @@ class ImageAnalyzer:
         """Compute the structural similarity index between two images."""
         import skimage
 
+        IMAGE_COMPARISONS.append((self.reference, other))
         img1 = np.array(self.reference)
         img2 = np.array(other)
 
@@ -435,6 +461,7 @@ class ImageAnalyzer:
         self, other: Image.Image, x_tolerance: int = 0, y_tolerance: int = 0
     ) -> None:
         """Compare the size of two images."""
+        IMAGE_COMPARISONS.append((self.reference, other))
         assert abs(self.reference.size[0] - other.size[0]) <= x_tolerance
         assert abs(self.reference.size[1] - other.size[1]) <= y_tolerance
 
@@ -444,6 +471,7 @@ class ImageAnalyzer:
 
     def exact_match(self, other: Image.Image) -> bool:
         """Compare two images for exact match."""
+        IMAGE_COMPARISONS.append((self.reference, other))
         self.assert_same_size(other)
         self.assert_same_mode(other)
 

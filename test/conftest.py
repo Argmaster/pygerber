@@ -104,6 +104,66 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         default=False,
         help="Automatically commit regenerated assets to upstream repositories.",
     )
+    parser.addoption(
+        "--show-images",
+        action="store_true",
+        default=False,
+        help="Open generated, reference and difference images of failed image tests.",
+    )
+    parser.addoption(
+        "--img-show-generated",
+        action="store_true",
+        default=False,
+        help="Open generated images of failed image tests.",
+    )
+    parser.addoption(
+        "--img-show-reference",
+        action="store_true",
+        default=False,
+        help="Open reference images of failed image tests.",
+    )
+    parser.addoption(
+        "--img-show-diff",
+        action="store_true",
+        default=False,
+        help="Open difference images of failed image tests.",
+    )
+
+
+@pytest.fixture(autouse=True)
+def _clear_image_comparisons() -> None:
+    assetlib.IMAGE_COMPARISONS.clear()
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo) -> Any:
+    outcome = yield
+    report = outcome.get_result()
+    if call.when != "call" or report.passed or not assetlib.IMAGE_COMPARISONS:
+        return
+
+    config = item.config
+    show_all = bool(config.getoption("--show-images"))
+    show_generated = show_all or bool(config.getoption("--img-show-generated"))
+    show_reference = show_all or bool(config.getoption("--img-show-reference"))
+    show_diff = show_all or bool(config.getoption("--img-show-diff"))
+    if not (show_generated or show_reference or show_diff):
+        return
+
+    seen: set[tuple[int, int]] = set()
+    for reference, generated in assetlib.IMAGE_COMPARISONS:
+        if (id(reference), id(generated)) in seen:
+            continue
+        seen.add((id(reference), id(generated)))
+        index = len(seen) - 1
+
+        if show_generated:
+            generated.show(title=f"{item.name} [{index}] generated")
+        if show_reference:
+            reference.show(title=f"{item.name} [{index}] reference")
+        if show_diff:
+            diff = assetlib.make_difference_image(reference, generated)
+            diff.show(title=f"{item.name} [{index}] difference")
 
 
 @pytest.fixture

@@ -363,6 +363,42 @@ def test_gerber_merge_convert_png(*, is_regeneration_enabled: bool) -> None:
             )
 
 
+OPAQUE_ALPHA = 255
+
+
+@tag(Tag.PILLOW)
+def test_gerber_merge_convert_png_style_override() -> None:
+    runner = CliRunner()
+    with cd_to_tempdir() as temp_path:
+        result = runner.invoke(
+            merge_convert_png,
+            [
+                get_example_path(ExamplesEnum.carte_test_B_Cu).as_posix(),
+                get_example_path(ExamplesEnum.carte_test_B_Mask).as_posix(),
+                "-o",
+                "output.png",
+                "-d",
+                "5",
+                "-s",
+                "CUSTOM",
+                "-f",
+                "#FF0000",
+                "-b",
+                "#00000000",
+            ],
+        )
+        logging.debug(result.output)
+        assert result.exit_code == 0
+
+        image = Image.open(temp_path / "output.png").convert("RGBA")
+        opaque_colors = {
+            color[:3]
+            for _, color in image.getcolors(maxcolors=2**24)
+            if color[3] == OPAQUE_ALPHA
+        }
+        assert opaque_colors == {(255, 0, 0)}
+
+
 MIN_MERGE_JPEG_SSIM = 0.97
 
 
