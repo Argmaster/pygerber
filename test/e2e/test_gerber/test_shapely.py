@@ -75,35 +75,24 @@ class ShapelyRender:
 
         return img
 
-    def compare_with_reference(
-        self, reference: ImageAsset, ssim_threshold: float, image: Image.Image
-    ) -> None:
-        ia = ImageAnalyzer(reference.load())
-        ia.assert_same_size(image)
-        (
-            ia.histogram_compare_color(image)
-            .assert_channel_count(3)
-            .assert_greater_or_equal_values(0.99)
-        )
-        assert ia.structural_similarity(image) > ssim_threshold
+    def compare_with_reference(self, reference: ImageAsset, image: Image.Image) -> None:
+        ImageAnalyzer(reference.load()).assert_pixels_match(image)
 
 
 class TestOLinuXinoRevG(ShapelyRender):
     dpmm: int = 40
 
-    @tag(Tag.SHAPELY, Tag.EXTRAS, Tag.OPENCV, Tag.SKIMAGE, Tag.SVGLIB)
+    @tag(Tag.SHAPELY, Tag.EXTRAS, Tag.SVGLIB)
     @pytest.mark.parametrize(
-        ("asset", "reference", "ssim_threshold"),
+        ("asset", "reference"),
         [
             (
                 A64_OLinuXino_rev_G.A64_OlinuXino_Rev_G_B_Cu,
                 A64_OLinuXino_rev_G.A64_OlinuXino_Rev_G_B_Cu_png_shapely,
-                0.99,
             ),
             (
                 A64_OLinuXino_rev_G.A64_OlinuXino_Rev_G_F_Cu,
                 A64_OLinuXino_rev_G.A64_OlinuXino_Rev_G_F_Cu_png_shapely,
-                0.99,
             ),
         ],
         ids=["B_Cu", "F_Cu"],
@@ -112,7 +101,6 @@ class TestOLinuXinoRevG(ShapelyRender):
         self,
         asset: TextAsset,
         reference: ImageAsset,
-        ssim_threshold: float,
         *,
         is_regeneration_enabled: bool,
     ) -> None:
@@ -120,7 +108,7 @@ class TestOLinuXinoRevG(ShapelyRender):
         if is_regeneration_enabled:
             reference.update(image)
         else:
-            self.compare_with_reference(reference, ssim_threshold, image)
+            self.compare_with_reference(reference, image)
 
 
 class ShapelyRenderE2E:

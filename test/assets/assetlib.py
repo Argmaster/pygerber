@@ -11,7 +11,7 @@ from hashlib import sha1
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import TYPE_CHECKING, Generic, Optional, Sequence, TypeVar
+from typing import TYPE_CHECKING, Any, Generic, Optional, TypeVar
 
 import dulwich
 import dulwich.porcelain
@@ -24,7 +24,6 @@ from pydantic import BaseModel, DirectoryPath, Field
 from pydantic_core import Url
 
 if TYPE_CHECKING:
-    import cv2
     from typing_extensions import Self
 
 
@@ -411,51 +410,48 @@ class ImageAnalyzer:
     def __init__(self, reference: Image.Image) -> None:
         self.reference = reference
 
-    def histogram_compare_color(
-        self, other: Image.Image, method: Optional[int] = None
-    ) -> HistCompValues:
-        """Compare the histograms of two color images."""
-        import cv2
+    def pixel_difference(self, other: Image.Image) -> PixelDifference:
+        """Compare two images pixel by pixel.
 
+        Images have to have the same size. Both are converted to RGBA before comparison,
+        so images of different modes (e.g. RGB and RGBA) can be compared.
+        """
         IMAGE_COMPARISONS.append((self.reference, other))
-        if method is None:
-            method = cv2.HISTCMP_CORREL
+        self.assert_same_size(other)
 
-        img1 = np.array(self.reference)
-        img2 = np.array(other)
+        img1 = np.array(self.reference.convert("RGBA"), dtype=np.int16)
+        img2 = np.array(other.convert("RGBA"), dtype=np.int16)
 
-        min_channels = min(img1.shape[-1], img2.shape[-1])
-        correlations: list[float] = []
+        return PixelDifference(max_channel_difference=np.abs(img1 - img2).max(axis=-1))
 
-        for channel in range(min_channels):  # 0: Blue, 1: Green, 2: Red
-            # Compute histograms
-            hist1 = cv2.calcHist([img1], [channel], None, [256], [0, 256])  # type: ignore[list-item]
-            hist2 = cv2.calcHist([img2], [channel], None, [256], [0, 256])  # type: ignore[list-item]
+    def assert_pixels_match(
+        self,
+        other: Image.Image,
+        *,
+        tolerance: int = 0,
+        max_mismatch_ratio: float = 0.0,
+    ) -> None:
+        """Assert that images are the same, pixel by pixel.
 
-            # Normalize histograms
-            hist1 = cv2.normalize(hist1, hist1).flatten()
-            hist2 = cv2.normalize(hist2, hist2).flatten()
+        Parameters
+        ----------
+        other : Image.Image
+            Image to compare with reference.
+        tolerance : int
+            Maximal difference of single channel value (0-255) for pixels to be still
+            considered matching. Use non-zero values only for lossy formats.
+        max_mismatch_ratio : float
+            Maximal fraction of pixels (0.0-1.0) allowed to differ by more than
+            `tolerance`.
 
-            # Compare histograms using different methods
-            correlation = cv2.compareHist(hist1, hist2, method)
-            correlations.append(correlation)
-
-        return HistCompValues(channel=correlations)
-
-    def structural_similarity(self, other: Image.Image) -> float:
-        """Compute the structural similarity index between two images."""
-        import skimage
-
-        IMAGE_COMPARISONS.append((self.reference, other))
-        img1 = np.array(self.reference)
-        img2 = np.array(other)
-
-        similarity = skimage.metrics.structural_similarity(
-            img1, img2, data_range=255, channel_axis=2
+        """
+        difference = self.pixel_difference(other)
+        ratio = difference.mismatch_ratio(tolerance)
+        assert ratio <= max_mismatch_ratio, (
+            f"{ratio:.6%} of pixels differ by more than {tolerance} "
+            f"(allowed {max_mismatch_ratio:.6%}), "
+            f"largest difference is {difference.max_difference()}"
         )
-        assert isinstance(similarity, float)
-
-        return similarity
 
     def assert_same_size(
         self, other: Image.Image, x_tolerance: int = 0, y_tolerance: int = 0
@@ -482,40 +478,21 @@ class ImageAnalyzer:
 
 
 @dataclass
-class KeyPointMatches:
-    """Key point matches between two images."""
+class PixelDifference:
+    """Per-pixel difference between two images of the same size."""
 
-    matches: Sequence[cv2.DMatch]
+    max_channel_difference: np.ndarray[Any, Any]
+    """For every pixel, largest absolute difference across RGBA channels."""
 
-    def assert_count(self, count: int) -> Self:
-        """Expect the number of key point matches."""
-        assert len(self.matches) == count, (
-            f"Expected {count} key point matches found, got {len(self.matches)}"
-        )
-        return self
+    def max_difference(self) -> int:
+        """Largest difference of any channel of any pixel."""
+        return int(self.max_channel_difference.max(initial=0))
 
-
-@dataclass
-class HistCompValues:
-    """Correlation values for comparing assets."""
-
-    channel: list[float]
-
-    def assert_channel_count(self, count: int) -> Self:
-        """Expect the number of correlation values."""
-        assert len(self.channel) == count, (
-            f"Expected {count} correlation values, got {len(self.channel)}"
-        )
-        return self
-
-    def assert_greater_or_equal_values(self, min_value: float) -> Self:
-        """Expect the minimum value of the correlations."""
-        for value in self.channel:
-            assert value >= min_value, (
-                f"Expected correlation value >= {min_value}, got {value}"
-            )
-
-        return self
+    def mismatch_ratio(self, tolerance: int = 0) -> float:
+        """Fraction of pixels which differ by more than `tolerance`."""
+        if self.max_channel_difference.size == 0:
+            return 0.0
+        return float((self.max_channel_difference > tolerance).mean())
 
 
 def unique_id(*components: str) -> str:

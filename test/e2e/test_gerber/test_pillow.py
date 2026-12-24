@@ -80,17 +80,8 @@ class PillowRenderNewE2E:
         buffer.seek(0)
         return Image.open(buffer, formats=["png"])
 
-    def compare_with_reference(
-        self, reference: ImageAsset, ssim_threshold: float, image: Image.Image
-    ) -> None:
-        ia = ImageAnalyzer(reference.load())
-        ia.assert_same_size(image)
-        (
-            ia.histogram_compare_color(image)
-            .assert_channel_count(4)
-            .assert_greater_or_equal_values(0.99)
-        )
-        assert ia.structural_similarity(image) > ssim_threshold
+    def compare_with_reference(self, reference: ImageAsset, image: Image.Image) -> None:
+        ImageAnalyzer(reference.load()).assert_pixels_match(image)
 
     def compare_with_reference_exact(
         self, reference: ImageAsset, image: Image.Image
@@ -102,19 +93,17 @@ class PillowRenderNewE2E:
 class TestOLinuXinoRevG(PillowRenderNewE2E):
     dpmm: int = 40
 
-    @tag(Tag.PILLOW, Tag.OPENCV, Tag.SKIMAGE)
+    @tag(Tag.PILLOW)
     @pytest.mark.parametrize(
-        ("asset", "reference", "ssim_threshold"),
+        ("asset", "reference"),
         [
             (
                 A64_OlinuXino_Rev_G.A64_OlinuXino_Rev_G_B_Cu,
                 A64_OlinuXino_Rev_G.A64_OlinuXino_Rev_G_B_Cu_png,
-                0.99,
             ),
             (
                 A64_OlinuXino_Rev_G.A64_OlinuXino_Rev_G_F_Cu,
                 A64_OlinuXino_Rev_G.A64_OlinuXino_Rev_G_F_Cu_png,
-                0.99,
             ),
         ],
         ids=["B_Cu", "F_Cu"],
@@ -123,7 +112,6 @@ class TestOLinuXinoRevG(PillowRenderNewE2E):
         self,
         asset: TextAsset,
         reference: ImageAsset,
-        ssim_threshold: float,
         *,
         is_regeneration_enabled: bool,
     ) -> None:
@@ -131,7 +119,7 @@ class TestOLinuXinoRevG(PillowRenderNewE2E):
         if is_regeneration_enabled:
             reference.update(image)
         else:
-            self.compare_with_reference(reference, ssim_threshold, image)
+            self.compare_with_reference(reference, image)
 
 
 class TestFcPolyTest(PillowRenderE2E):
@@ -149,7 +137,7 @@ class TestFcPolyTest(PillowRenderE2E):
 class TestFlashes(PillowRenderNewE2E):
     DPMM: ClassVar[int] = 50
 
-    @tag(Tag.PILLOW, Tag.OPENCV, Tag.SKIMAGE)
+    @tag(Tag.PILLOW)
     @pytest.mark.parametrize(
         ("asset", "reference"),
         [

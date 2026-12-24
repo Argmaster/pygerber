@@ -23,3 +23,32 @@ regenerated assets, use `--auto-commit-regenerated` flag.
 ```bash
 pytest -k test_gerber_convert_png --regenerate --auto-commit-regenerated
 ```
+
+## Image comparison
+
+Generated images are compared with reference images pixel by pixel, using
+`ImageAnalyzer.assert_pixels_match` from `test/assets/assetlib.py`. Images have to have
+the same size, and by default every pixel has to match exactly - rendering of lossless
+formats (PNG, TIFF, BMP, SVG rasterized with `svglib`) is deterministic, so no
+tolerance is needed. For lossy formats (JPEG, WebP) use `tolerance` (maximal difference
+of a single RGBA channel) together with `max_mismatch_ratio` (maximal fraction of
+pixels allowed to exceed the tolerance). Failure message reports the actual mismatch
+ratio and the largest difference found, which helps in choosing sensible limits.
+
+When an image test fails, it may be hard to tell what changed from the assertion alone.
+Following flags open images of **failed** tests in the system image viewer:
+
+| Flag                   | Opens                                    |
+| ---------------------- | ---------------------------------------- |
+| `--show-images`        | generated, reference and difference image |
+| `--img-show-generated` | generated image only                     |
+| `--img-show-reference` | reference image only                     |
+| `--img-show-diff`      | difference image only                    |
+
+```bash
+pytest -k test_gerber_merge_convert_png --img-show-diff
+```
+
+Image tests need only Pillow and NumPy; SVG related tests additionally require
+`svglib` and `reportlab` with the `pycairo` backend, which are installed by the
+`image_analysis` dependency group (`uv sync --group=image_analysis`).

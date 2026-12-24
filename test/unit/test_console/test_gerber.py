@@ -35,14 +35,11 @@ from test.assets.reference.pygerber.console.gerber import (
 from test.conftest import cd_to_tempdir
 from test.tags import Tag, tag
 
-MIN_PNG_SSIM = 0.99
-
-
 if is_shapely_available():
     from pygerber.console.gerber import svg
 
 
-@tag(Tag.PILLOW, Tag.OPENCV, Tag.SKIMAGE)
+@tag(Tag.PILLOW)
 def test_gerber_convert_png(*, is_regeneration_enabled: bool) -> None:
     runner = CliRunner()
     with cd_to_tempdir() as temp_path:
@@ -67,19 +64,16 @@ def test_gerber_convert_png(*, is_regeneration_enabled: bool) -> None:
             CONVERT_PNG_REFERENCE_IMAGE.update(image)  # pragma: no cover
         else:
             ia = ImageAnalyzer(CONVERT_PNG_REFERENCE_IMAGE.load())
-            assert ia.structural_similarity(image) > MIN_PNG_SSIM
-            ia.assert_same_size(image)
-            (
-                ia.histogram_compare_color(image)
-                .assert_channel_count(4)
-                .assert_greater_or_equal_values(0.99)
-            )
+            ia.assert_pixels_match(image)
 
 
-MIN_JPEG_SSIM = 0.95
+LOSSY_TOLERANCE = 16
+"""Max channel difference tolerated for lossy formats, reference images were
+re-encoded when stored and therefore differ slightly from fresh output."""
+LOSSY_MAX_MISMATCH_RATIO = 0.02
 
 
-@tag(Tag.PILLOW, Tag.OPENCV, Tag.SKIMAGE)
+@tag(Tag.PILLOW)
 def test_gerber_convert_jpeg(*, is_regeneration_enabled: bool) -> None:
     runner = CliRunner()
     with cd_to_tempdir() as temp_path:
@@ -104,19 +98,14 @@ def test_gerber_convert_jpeg(*, is_regeneration_enabled: bool) -> None:
             CONVERT_JPEG_REFERENCE_IMAGE.update(image)  # pragma: no cover
         else:
             ia = ImageAnalyzer(CONVERT_JPEG_REFERENCE_IMAGE.load())
-            assert ia.structural_similarity(image) > MIN_JPEG_SSIM
-            ia.assert_same_size(image)
-            (
-                ia.histogram_compare_color(image)
-                .assert_channel_count(3)
-                .assert_greater_or_equal_values(0.9)
+            ia.assert_pixels_match(
+                image,
+                tolerance=LOSSY_TOLERANCE,
+                max_mismatch_ratio=LOSSY_MAX_MISMATCH_RATIO,
             )
 
 
-MIN_TIFF_SSIM = 0.99
-
-
-@tag(Tag.PILLOW, Tag.OPENCV, Tag.SKIMAGE)
+@tag(Tag.PILLOW)
 def test_gerber_convert_tiff(*, is_regeneration_enabled: bool) -> None:
     runner = CliRunner()
     with cd_to_tempdir() as temp_path:
@@ -141,19 +130,10 @@ def test_gerber_convert_tiff(*, is_regeneration_enabled: bool) -> None:
             CONVERT_TIFF_REFERENCE_IMAGE.update(image)  # pragma: no cover
         else:
             ia = ImageAnalyzer(CONVERT_TIFF_REFERENCE_IMAGE.load())
-            assert ia.structural_similarity(image) > MIN_TIFF_SSIM
-            ia.assert_same_size(image)
-            (
-                ia.histogram_compare_color(image)
-                .assert_channel_count(4)
-                .assert_greater_or_equal_values(0.99)
-            )
+            ia.assert_pixels_match(image)
 
 
-MIN_BMP_SSIM = 0.99
-
-
-@tag(Tag.PILLOW, Tag.OPENCV, Tag.SKIMAGE)
+@tag(Tag.PILLOW)
 def test_gerber_convert_bmp(*, is_regeneration_enabled: bool) -> None:
     runner = CliRunner()
     with cd_to_tempdir() as temp_path:
@@ -178,19 +158,10 @@ def test_gerber_convert_bmp(*, is_regeneration_enabled: bool) -> None:
             CONVERT_BMP_REFERENCE_IMAGE.update(image)  # pragma: no cover
         else:
             ia = ImageAnalyzer(CONVERT_BMP_REFERENCE_IMAGE.load())
-            assert ia.structural_similarity(image) > MIN_BMP_SSIM
-            ia.assert_same_size(image)
-            (
-                ia.histogram_compare_color(image)
-                .assert_channel_count(3)
-                .assert_greater_or_equal_values(0.99)
-            )
+            ia.assert_pixels_match(image)
 
 
-MIN_WEBP_LOSSY_SSIM = 0.95
-
-
-@tag(Tag.PILLOW, Tag.OPENCV, Tag.SKIMAGE)
+@tag(Tag.PILLOW)
 def test_gerber_convert_webp_lossy(*, is_regeneration_enabled: bool) -> None:
     runner = CliRunner()
     with cd_to_tempdir() as temp_path:
@@ -215,19 +186,14 @@ def test_gerber_convert_webp_lossy(*, is_regeneration_enabled: bool) -> None:
             CONVERT_WEBP_LOSSY_REFERENCE_IMAGE.update(image)  # pragma: no cover
         else:
             ia = ImageAnalyzer(CONVERT_WEBP_LOSSY_REFERENCE_IMAGE.load())
-            assert ia.structural_similarity(image) > MIN_WEBP_LOSSY_SSIM
-            ia.assert_same_size(image)
-            (
-                ia.histogram_compare_color(image)
-                .assert_channel_count(3)
-                .assert_greater_or_equal_values(0.99)
+            ia.assert_pixels_match(
+                image,
+                tolerance=LOSSY_TOLERANCE,
+                max_mismatch_ratio=LOSSY_MAX_MISMATCH_RATIO,
             )
 
 
-MIN_WEBP_LOSSLESS_SSIM = 0.98
-
-
-@tag(Tag.PILLOW, Tag.OPENCV, Tag.SKIMAGE)
+@tag(Tag.PILLOW)
 def test_gerber_convert_webp_lossless(*, is_regeneration_enabled: bool) -> None:
     runner = CliRunner()
     with cd_to_tempdir() as temp_path:
@@ -253,19 +219,14 @@ def test_gerber_convert_webp_lossless(*, is_regeneration_enabled: bool) -> None:
             CONVERT_WEBP_LOSSLESS_REFERENCE_IMAGE.update(image)  # pragma: no cover
         else:
             ia = ImageAnalyzer(CONVERT_WEBP_LOSSLESS_REFERENCE_IMAGE.load())
-            assert ia.structural_similarity(image) > MIN_WEBP_LOSSLESS_SSIM
-            ia.assert_same_size(image)
-            (
-                ia.histogram_compare_color(image)
-                .assert_channel_count(3)
-                .assert_greater_or_equal_values(0.9)
+            ia.assert_pixels_match(
+                image,
+                tolerance=LOSSY_TOLERANCE,
+                max_mismatch_ratio=LOSSY_MAX_MISMATCH_RATIO,
             )
 
 
-MIN_SVG_SSIM = 0.99
-
-
-@tag(Tag.PILLOW, Tag.OPENCV, Tag.SKIMAGE, Tag.SVGLIB)
+@tag(Tag.PILLOW, Tag.SVGLIB)
 def test_gerber_convert_svg(*, is_regeneration_enabled: bool) -> None:
     runner = CliRunner()
     with cd_to_tempdir() as temp_path:
@@ -291,13 +252,7 @@ def test_gerber_convert_svg(*, is_regeneration_enabled: bool) -> None:
             image_png = SvgImageAsset.svg_to_png(image, dpi=dpi)
 
             ia = ImageAnalyzer(CONVERT_SVG_REFERENCE_IMAGE.load_png(dpi=dpi))
-            assert ia.structural_similarity(image_png) > MIN_SVG_SSIM
-            ia.assert_same_size(image_png)
-            (
-                ia.histogram_compare_color(image_png)
-                .assert_channel_count(3)
-                .assert_greater_or_equal_values(0.9)
-            )
+            ia.assert_pixels_match(image_png)
 
 
 @tag(Tag.FORMATTER)
@@ -327,10 +282,7 @@ def test_gerber_format_cmd(*, is_regeneration_enabled: bool) -> None:
             assert FORMAT_CMD_REFERENCE_CONTENT.load() == file_path.read_text()
 
 
-MIN_MERGE_PNG_SSIM = 0.99
-
-
-@tag(Tag.PILLOW, Tag.OPENCV, Tag.SKIMAGE)
+@tag(Tag.PILLOW)
 def test_gerber_merge_convert_png(*, is_regeneration_enabled: bool) -> None:
     runner = CliRunner()
     with cd_to_tempdir() as temp_path:
@@ -355,13 +307,7 @@ def test_gerber_merge_convert_png(*, is_regeneration_enabled: bool) -> None:
             MERGE_CONVERT_PNG_REFERENCE_IMAGE.update(image)  # pragma: no cover
         else:
             ia = ImageAnalyzer(MERGE_CONVERT_PNG_REFERENCE_IMAGE.load())
-            assert ia.structural_similarity(image) > MIN_MERGE_PNG_SSIM
-            ia.assert_same_size(image)
-            (
-                ia.histogram_compare_color(image)
-                .assert_channel_count(4)
-                .assert_greater_or_equal_values(0.99)
-            )
+            ia.assert_pixels_match(image)
 
 
 OPAQUE_ALPHA = 255
@@ -399,10 +345,7 @@ def test_gerber_merge_convert_png_style_override() -> None:
         assert opaque_colors == {(255, 0, 0)}
 
 
-MIN_MERGE_JPEG_SSIM = 0.97
-
-
-@tag(Tag.PILLOW, Tag.OPENCV, Tag.SKIMAGE)
+@tag(Tag.PILLOW)
 def test_gerber_merge_convert_jpeg(*, is_regeneration_enabled: bool) -> None:
     runner = CliRunner()
     with cd_to_tempdir() as temp_path:
@@ -427,10 +370,8 @@ def test_gerber_merge_convert_jpeg(*, is_regeneration_enabled: bool) -> None:
             MERGE_CONVERT_JPEG_REFERENCE_IMAGE.update(image)  # pragma: no cover
         else:
             ia = ImageAnalyzer(MERGE_CONVERT_JPEG_REFERENCE_IMAGE.load())
-            assert ia.structural_similarity(image) > MIN_MERGE_JPEG_SSIM
-            ia.assert_same_size(image)
-            (
-                ia.histogram_compare_color(image)
-                .assert_channel_count(3)
-                .assert_greater_or_equal_values(0.99)
+            ia.assert_pixels_match(
+                image,
+                tolerance=LOSSY_TOLERANCE,
+                max_mismatch_ratio=LOSSY_MAX_MISMATCH_RATIO,
             )

@@ -13,8 +13,6 @@ class Tag(Enum):
     PILLOW = "pillow"
     EXTRAS = "extras"
     LSP = "lsp"
-    OPENCV = "opencv"
-    SKIMAGE = "skimage"
     SVGLIB = "svglib"
     FORMATTER = "formatter"
 

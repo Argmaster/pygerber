@@ -115,13 +115,6 @@ dev = [
     "pytest-mock>=3.14.1,<4",
 ]
 image_analysis = [
-    "opencv-python>=4.12.0.88,<5",
-    "scikit-image>=0.20.0,<0.22.0; python_version < '3.9'",
-    "scikit-image>=0.22.0,<1.0.0; python_version >= '3.9' and python_version < '3.13'",
-    "scikit-image>=0.25.0rc1,<1.0.0; python_version >= '3.13'",
-    "scipy>=1.10.0,<1.11.0; python_version < '3.9'",
-    "scipy>=1.11.0,<2.0.0; python_version >= '3.9' and python_version < '3.13'",
-    "scipy>=1.14.1,<2.0.0; python_version >= '3.13'",
     "pycairo>=1.25.0,<1.27.0; python_version < '3.9'",
     "pycairo>=1.26.0,<2.0.0; python_version >= '3.9' and python_version < '3.13'",
     "pycairo>=1.27.0,<2.0.0; python_version >= '3.13'",
