@@ -73,7 +73,8 @@ images by using
 method available on
 [`CompositePillowImage`](../../reference/pygerber/gerber/api/__init__.md#pygerber.gerber.api.CompositePillowImage)
 object returned by `render_with_pillow()` method. The same method of
-`CompositeShapelyImage` returned by `render_with_shapely()` gives `ShapelyImage` objects.
+`CompositeShapelyImage` returned by `render_with_shapely()` gives `ShapelyImage`
+objects.
 
 {{ include_code("test/examples/gerberx3/api/_72_multi_file_render_with_pillow_single_file_access.example.py", "docspygerberlexer", title="render_project.py", linenums="1") }}
 

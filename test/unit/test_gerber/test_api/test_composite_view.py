@@ -23,7 +23,8 @@ def test_render_with_shapely_layers_and_colors() -> None:
     )
 
     image = view.render_with_shapely()
-    assert len(image.get_sub_images()) == 3
+    expected_sub_image_count = 3
+    assert len(image.get_sub_images()) == expected_sub_image_count
 
     buffer = BytesIO()
     image.save_svg(buffer)

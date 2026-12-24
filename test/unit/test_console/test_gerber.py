@@ -226,7 +226,7 @@ def test_gerber_convert_webp_lossless(*, is_regeneration_enabled: bool) -> None:
             )
 
 
-@tag(Tag.PILLOW, Tag.SVGLIB)
+@tag(Tag.PILLOW, Tag.SHAPELY, Tag.EXTRAS, Tag.SVGLIB)
 def test_gerber_convert_svg(*, is_regeneration_enabled: bool) -> None:
     runner = CliRunner()
     with cd_to_tempdir() as temp_path:
