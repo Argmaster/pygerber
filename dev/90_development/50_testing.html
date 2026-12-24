@@ -10134,31 +10134,28 @@ repository through the shared <code>REFERENCE_REPOSITORY</code> object, for exam
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">)</span>
 </span></code></pre></div>
 <p><strong>Where they come from.</strong> When test suite is imported, <code>REFERENCE_REPOSITORY</code> shallow
-clones the <code>main</code> branch of the reference repository into
-<code>.pytest_cache/&lt;hash&gt;</code> in the current working directory (the hash is derived from
-repository URL and branch). On every following run the clone is fetched and
-<strong>hard reset</strong> to <code>origin/main</code>, so tests always compare against the published
-references. This means first test run needs network access, and any local, uncommitted
-edit of the clone is discarded on the next run.</p>
+clones the <code>main</code> branch of the reference repository into <code>.pytest_cache/&lt;hash&gt;</code> in the
+current working directory (the hash is derived from repository URL and branch). On every
+following run the clone is fetched and <strong>hard reset</strong> to <code>origin/main</code>, so tests always
+compare against the published references. This means first test run needs network
+access, and any local, uncommitted edit of the clone is discarded on the next run.</p>
 <p><strong>How to regenerate them.</strong> References are produced by the tests themselves, from the
 output of the current code:</p>
 <ol>
 <li>Make sure the change which alters the output is intended. Compare old and new images
    first, e.g. with <code>--show-images</code> (see <a href="#image-comparison">Image comparison</a>).</li>
-<li>
-<p>Run the affected test (or tests) with <code>--regenerate</code>. Tests supporting it
-   take the <code>is_regeneration_enabled</code> fixture and, instead of comparing, write the fresh
-   output over the reference file in the local clone:</p>
+<li>Run the affected test (or tests) with <code>--regenerate</code>. Tests supporting it take the
+   <code>is_regeneration_enabled</code> fixture and, instead of comparing, write the fresh output
+   over the reference file in the local clone:</li>
+</ol>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pytest<span class="w"> </span>-k<span class="w"> </span>test_gerber_merge_convert_png<span class="w"> </span>--regenerate
 </span></code></pre></div>
-</li>
-<li>
-<p>Add <code>--auto-commit-regenerated</code> to also commit the changed file and push it to
-   <code>origin/main</code> of the reference repository (requires push access, so only
-   maintainers can do it). Without that flag, changes remain in the local clone and
-   can be inspected, committed and pushed manually from <code>.pytest_cache/&lt;hash&gt;</code>, before
-   next test run resets the clone.</p>
-</li>
+<ol>
+<li>Add <code>--auto-commit-regenerated</code> to also commit the changed file and push it to
+   <code>origin/main</code> of the reference repository (requires push access, so only maintainers
+   can do it). Without that flag, changes remain in the local clone and can be
+   inspected, committed and pushed manually from <code>.pytest_cache/&lt;hash&gt;</code>, before next
+   test run resets the clone.</li>
 <li>Run the tests again without <code>--regenerate</code> to confirm they pass against the new
    references.</li>
 </ol>
@@ -10172,11 +10169,11 @@ re-encoded when saved, which is why their comparisons use a tolerance.</p>
 <p>Generated images are compared with reference images pixel by pixel, using
 <code>ImageAnalyzer.assert_pixels_match</code> from <code>test/assets/assetlib.py</code>. Images have to have
 the same size, and by default every pixel has to match exactly - rendering of lossless
-formats (PNG, TIFF, BMP, SVG rasterized with <code>svglib</code>) is deterministic, so no
-tolerance is needed. For lossy formats (JPEG, WebP) use <code>tolerance</code> (maximal difference
-of a single RGBA channel) together with <code>max_mismatch_ratio</code> (maximal fraction of
-pixels allowed to exceed the tolerance). Failure message reports the actual mismatch
-ratio and the largest difference found, which helps in choosing sensible limits.</p>
+formats (PNG, TIFF, BMP, SVG rasterized with <code>svglib</code>) is deterministic, so no tolerance
+is needed. For lossy formats (JPEG, WebP) use <code>tolerance</code> (maximal difference of a
+single RGBA channel) together with <code>max_mismatch_ratio</code> (maximal fraction of pixels
+allowed to exceed the tolerance). Failure message reports the actual mismatch ratio and
+the largest difference found, which helps in choosing sensible limits.</p>
 <p>When an image test fails, it may be hard to tell what changed from the assertion alone.
 Following flags open images of <strong>failed</strong> tests in the system image viewer:</p>
 <table>
@@ -10207,9 +10204,9 @@ Following flags open images of <strong>failed</strong> tests in the system image
 </table>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>pytest<span class="w"> </span>-k<span class="w"> </span>test_gerber_merge_convert_png<span class="w"> </span>--img-show-diff
 </span></code></pre></div>
-<p>Image tests need only Pillow and NumPy; SVG related tests additionally require
-<code>svglib</code> and <code>reportlab</code> with the <code>pycairo</code> backend, which are installed by the
-<code>image_analysis</code> dependency group (<code>uv sync --group=image_analysis</code>).</p>
+<p>Image tests need only Pillow and NumPy; SVG related tests additionally require <code>svglib</code>
+and <code>reportlab</code> with the <code>pycairo</code> backend, which are installed by the <code>image_analysis</code>
+dependency group (<code>uv sync --group=image_analysis</code>).</p>
 
 
 

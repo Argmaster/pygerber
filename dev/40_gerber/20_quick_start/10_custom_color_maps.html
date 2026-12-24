@@ -10166,7 +10166,9 @@ you can pass it as the <code>color_map</code> keyword argument to <code>from_str
 no <code>style</code> is passed to <code>render_with_shapely()</code>. Pillow rendering uses the instance's
 <code>default_style</code> first; it defaults to <code>Style.presets.DEBUG_1_ALPHA</code> and takes precedence
 over <code>render_with_pillow(style=...)</code>. To use the map or the per-render <code>style</code> with
-Pillow, create the <code>GerberFile</code> with <code>default_style=None</code>.</p>
+Pillow, create the <code>GerberFile</code> with <code>default_style=None</code>. The <code>pygerber gerber</code> command
+line tools do that, so they select colors by file type unless <code>-s/--style</code> is given.
+<code>CompositeView.render_with_shapely()</code> uses the color map of each file, the same way.</p>
 <h2 id="single-file-example">Single file example<a class="headerlink" href="#single-file-example" title="Anchor link to this section for reference">&para;</a></h2>
 <div class="language-docspygerberlexer highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">custom_color_map.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
