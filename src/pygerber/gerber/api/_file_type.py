@@ -181,4 +181,4 @@ GERBER_EXTENSION_TO_FILE_TYPE_MAPPING: Dict[str, FileTypeEnum] = {
     ".gbp": FileTypeEnum.PASTE,
 }
 
-COLOR_MAP_T = Dict[FileTypeEnum | CustomFileType, Style]
+COLOR_MAP_T = "Dict[FileTypeEnum | CustomFileType, Style]"
