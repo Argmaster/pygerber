@@ -10237,12 +10237,13 @@ with the current output, including any unintended regressions.</p>
 <h2 id="image-comparison">Image comparison<a class="headerlink" href="#image-comparison" title="Anchor link to this section for reference">&para;</a></h2>
 <p>Generated images are compared with reference images pixel by pixel, using
 <code>ImageAnalyzer.assert_pixels_match</code> from <code>test/assets/assetlib.py</code>. Images have to have
-the same size and are converted to RGBA. By default every pixel must match exactly; some
-tests allow a <code>tolerance</code> (maximum difference of a single channel) and a
-<code>max_mismatch_ratio</code> (maximum fraction of pixels allowed to exceed that tolerance). The
-failure message reports the actual mismatch ratio and largest difference. Image output
-can vary with rendering and codec versions, so check differences before changing
-thresholds or regenerating references.</p>
+the same size and are converted to RGBA. The helper requires an exact match by default;
+image tests pass a <code>max_mismatch_ratio</code> of at least 0.01 (1%). Tests can also specify a
+<code>tolerance</code> (maximum difference of a single channel). <code>max_mismatch_ratio</code> is the
+maximum fraction of pixels allowed to exceed that tolerance. The failure message reports
+the actual mismatch ratio and largest difference. Image output can vary with rendering
+and codec versions, so check differences before changing thresholds or regenerating
+references.</p>
 <p>When an image test fails, it may be hard to tell what changed from the assertion alone.
 Following flags open images of <strong>failed</strong> tests in the system image viewer:</p>
 <table>
