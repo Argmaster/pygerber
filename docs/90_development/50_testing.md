@@ -6,8 +6,8 @@ PyGerber uses pytest. The main test groups are:
 - `test/e2e/`: end-to-end tests of complete workflows.
 - `test/examples/`: executable examples, including examples used in the documentation.
 
-Run the commands below from the repository root. See [Environment setup](./10_env_setup.md)
-for installing Python and uv.
+Run the commands below from the repository root. See
+[Environment setup](./10_env_setup.md) for installing Python and uv.
 
 ## Install test dependencies
 
@@ -84,9 +84,9 @@ CONVERT_PNG_REFERENCE_IMAGE = ImageAsset[GitFile].new(
 **Where they come from.** When the reference module is imported, `REFERENCE_REPOSITORY`
 shallow-clones the `main` branch into `.pytest_cache/<hash>` in the current working
 directory (the hash is derived from the repository URL and branch). On subsequent
-initialization, it fetches and **hard-resets** the clone to `origin/main`. Network access
-is therefore needed for both cloning and fetching. A reset discards tracked local edits
-and can remove unpublished local commits from the checked-out branch.
+initialization, it fetches and **hard-resets** the clone to `origin/main`. Network
+access is therefore needed for both cloning and fetching. A reset discards tracked local
+edits and can remove unpublished local commits from the checked-out branch.
 
 **How to regenerate them.** References are produced by the tests themselves, from the
 output of the current code:
@@ -119,11 +119,11 @@ output of the current code:
 
 Generated images are compared with reference images pixel by pixel, using
 `ImageAnalyzer.assert_pixels_match` from `test/assets/assetlib.py`. Images have to have
-the same size and are converted to RGBA. By default every pixel must match exactly;
-some tests allow a `tolerance` (maximum difference of a single channel) and a
-`max_mismatch_ratio` (maximum fraction of pixels allowed to exceed that tolerance).
-The failure message reports the actual mismatch ratio and largest difference. Image
-output can vary with rendering and codec versions, so check differences before changing
+the same size and are converted to RGBA. By default every pixel must match exactly; some
+tests allow a `tolerance` (maximum difference of a single channel) and a
+`max_mismatch_ratio` (maximum fraction of pixels allowed to exceed that tolerance). The
+failure message reports the actual mismatch ratio and largest difference. Image output
+can vary with rendering and codec versions, so check differences before changing
 thresholds or regenerating references.
 
 When an image test fails, it may be hard to tell what changed from the assertion alone.
