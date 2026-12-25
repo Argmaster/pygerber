@@ -9,6 +9,8 @@ PyGerber command line can be accessed via `pygerber` command:
 pygerber --version
 ```
 
+Running `pygerber` without arguments displays the command-line help.
+
 Alternatively, executing PyGerber package as main module will yield the same result:
 
 ```bash

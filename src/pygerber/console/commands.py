@@ -8,12 +8,15 @@ import pygerber
 from pygerber.console.gerber import gerber
 
 
-@click.group("pygerber")
+@click.group("pygerber", invoke_without_command=True)
 @click.version_option(version=pygerber.__version__)
-def main() -> None:
+@click.pass_context
+def main(ctx: click.Context) -> None:
     """Command line interface of PyGerber, python implementation of Gerber X3/X2
     standard with 2D rendering engine.
     """
+    if ctx.invoked_subcommand is None:
+        click.echo(ctx.get_help())
 
 
 @main.command("is-language-server-available")
