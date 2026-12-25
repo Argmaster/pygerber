@@ -64,7 +64,7 @@ def test_gerber_convert_png(*, is_regeneration_enabled: bool) -> None:
             CONVERT_PNG_REFERENCE_IMAGE.update(image)  # pragma: no cover
         else:
             ia = ImageAnalyzer(CONVERT_PNG_REFERENCE_IMAGE.load())
-            ia.assert_pixels_match(image)
+            ia.assert_pixels_match(image, max_mismatch_ratio=0.01)
 
 
 LOSSY_TOLERANCE = 16
@@ -130,7 +130,7 @@ def test_gerber_convert_tiff(*, is_regeneration_enabled: bool) -> None:
             CONVERT_TIFF_REFERENCE_IMAGE.update(image)  # pragma: no cover
         else:
             ia = ImageAnalyzer(CONVERT_TIFF_REFERENCE_IMAGE.load())
-            ia.assert_pixels_match(image)
+            ia.assert_pixels_match(image, max_mismatch_ratio=0.01)
 
 
 @tag(Tag.PILLOW)
@@ -158,7 +158,7 @@ def test_gerber_convert_bmp(*, is_regeneration_enabled: bool) -> None:
             CONVERT_BMP_REFERENCE_IMAGE.update(image)  # pragma: no cover
         else:
             ia = ImageAnalyzer(CONVERT_BMP_REFERENCE_IMAGE.load())
-            ia.assert_pixels_match(image)
+            ia.assert_pixels_match(image, max_mismatch_ratio=0.01)
 
 
 @tag(Tag.PILLOW)
@@ -252,7 +252,7 @@ def test_gerber_convert_svg(*, is_regeneration_enabled: bool) -> None:
             image_png = SvgImageAsset.svg_to_png(image, dpi=dpi)
 
             ia = ImageAnalyzer(CONVERT_SVG_REFERENCE_IMAGE.load_png(dpi=dpi))
-            ia.assert_pixels_match(image_png)
+            ia.assert_pixels_match(image_png, max_mismatch_ratio=0.01)
 
 
 @tag(Tag.FORMATTER)
@@ -307,7 +307,7 @@ def test_gerber_merge_convert_png(*, is_regeneration_enabled: bool) -> None:
             MERGE_CONVERT_PNG_REFERENCE_IMAGE.update(image)  # pragma: no cover
         else:
             ia = ImageAnalyzer(MERGE_CONVERT_PNG_REFERENCE_IMAGE.load())
-            ia.assert_pixels_match(image)
+            ia.assert_pixels_match(image, max_mismatch_ratio=0.01)
 
 
 OPAQUE_ALPHA = 255

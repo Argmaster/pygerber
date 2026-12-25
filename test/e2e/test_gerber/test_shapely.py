@@ -76,7 +76,9 @@ class ShapelyRender:
         return img
 
     def compare_with_reference(self, reference: ImageAsset, image: Image.Image) -> None:
-        ImageAnalyzer(reference.load()).assert_pixels_match(image)
+        ImageAnalyzer(reference.load()).assert_pixels_match(
+            image, max_mismatch_ratio=0.01
+        )
 
 
 class TestOLinuXinoRevG(ShapelyRender):

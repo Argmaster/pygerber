@@ -119,12 +119,13 @@ output of the current code:
 
 Generated images are compared with reference images pixel by pixel, using
 `ImageAnalyzer.assert_pixels_match` from `test/assets/assetlib.py`. Images have to have
-the same size and are converted to RGBA. By default every pixel must match exactly; some
-tests allow a `tolerance` (maximum difference of a single channel) and a
-`max_mismatch_ratio` (maximum fraction of pixels allowed to exceed that tolerance). The
-failure message reports the actual mismatch ratio and largest difference. Image output
-can vary with rendering and codec versions, so check differences before changing
-thresholds or regenerating references.
+the same size and are converted to RGBA. The helper requires an exact match by default;
+image tests pass a `max_mismatch_ratio` of at least 0.01 (1%). Tests can also specify a
+`tolerance` (maximum difference of a single channel). `max_mismatch_ratio` is the
+maximum fraction of pixels allowed to exceed that tolerance. The failure message reports
+the actual mismatch ratio and largest difference. Image output can vary with rendering
+and codec versions, so check differences before changing thresholds or regenerating
+references.
 
 When an image test fails, it may be hard to tell what changed from the assertion alone.
 Following flags open images of **failed** tests in the system image viewer:

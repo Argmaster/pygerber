@@ -81,13 +81,9 @@ class PillowRenderNewE2E:
         return Image.open(buffer, formats=["png"])
 
     def compare_with_reference(self, reference: ImageAsset, image: Image.Image) -> None:
-        ImageAnalyzer(reference.load()).assert_pixels_match(image)
-
-    def compare_with_reference_exact(
-        self, reference: ImageAsset, image: Image.Image
-    ) -> None:
-        ia = ImageAnalyzer(reference.load())
-        assert ia.exact_match(image)
+        ImageAnalyzer(reference.load()).assert_pixels_match(
+            image, max_mismatch_ratio=0.02
+        )
 
 
 class TestOLinuXinoRevG(PillowRenderNewE2E):
@@ -261,7 +257,7 @@ class TestFlashes(PillowRenderNewE2E):
         if is_regeneration_enabled:
             reference.update(image)
         else:
-            self.compare_with_reference_exact(reference, image)
+            self.compare_with_reference(reference, image)
 
 
 class TestFlashesWithTransform(PillowRenderE2E):

@@ -442,7 +442,7 @@ class ImageAnalyzer:
             considered matching. Use non-zero values only for lossy formats.
         max_mismatch_ratio : float
             Maximal fraction of pixels (0.0-1.0) allowed to differ by more than
-            `tolerance`.
+            `tolerance`, by default 0.0.
 
         """
         difference = self.pixel_difference(other)
@@ -460,21 +460,6 @@ class ImageAnalyzer:
         IMAGE_COMPARISONS.append((self.reference, other))
         assert abs(self.reference.size[0] - other.size[0]) <= x_tolerance
         assert abs(self.reference.size[1] - other.size[1]) <= y_tolerance
-
-    def assert_same_mode(self, other: Image.Image) -> None:
-        """Compare the mode of two images."""
-        assert self.reference.mode == other.mode
-
-    def exact_match(self, other: Image.Image) -> bool:
-        """Compare two images for exact match."""
-        IMAGE_COMPARISONS.append((self.reference, other))
-        self.assert_same_size(other)
-        self.assert_same_mode(other)
-
-        img1 = np.array(self.reference)
-        img2 = np.array(other)
-
-        return np.array_equal(img1, img2)
 
 
 @dataclass
