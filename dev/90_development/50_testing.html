@@ -10152,8 +10152,8 @@
 <li><code>test/e2e/</code>: end-to-end tests of complete workflows.</li>
 <li><code>test/examples/</code>: executable examples, including examples used in the documentation.</li>
 </ul>
-<p>Run the commands below from the repository root. See <a href="10_env_setup.html">Environment setup</a>
-for installing Python and uv.</p>
+<p>Run the commands below from the repository root. See
+<a href="10_env_setup.html">Environment setup</a> for installing Python and uv.</p>
 <h2 id="install-test-dependencies">Install test dependencies<a class="headerlink" href="#install-test-dependencies" title="Anchor link to this section for reference">&para;</a></h2>
 <p>The <code>dev</code> dependency group, which contains pytest and the test plugins, is installed by
 default by <code>uv sync</code>. For the complete test suite, including optional features and SVG
@@ -10205,9 +10205,9 @@ repository through the shared <code>REFERENCE_REPOSITORY</code> object, for exam
 <p><strong>Where they come from.</strong> When the reference module is imported, <code>REFERENCE_REPOSITORY</code>
 shallow-clones the <code>main</code> branch into <code>.pytest_cache/&lt;hash&gt;</code> in the current working
 directory (the hash is derived from the repository URL and branch). On subsequent
-initialization, it fetches and <strong>hard-resets</strong> the clone to <code>origin/main</code>. Network access
-is therefore needed for both cloning and fetching. A reset discards tracked local edits
-and can remove unpublished local commits from the checked-out branch.</p>
+initialization, it fetches and <strong>hard-resets</strong> the clone to <code>origin/main</code>. Network
+access is therefore needed for both cloning and fetching. A reset discards tracked local
+edits and can remove unpublished local commits from the checked-out branch.</p>
 <p><strong>How to regenerate them.</strong> References are produced by the tests themselves, from the
 output of the current code:</p>
 <ol>
@@ -10237,11 +10237,11 @@ with the current output, including any unintended regressions.</p>
 <h2 id="image-comparison">Image comparison<a class="headerlink" href="#image-comparison" title="Anchor link to this section for reference">&para;</a></h2>
 <p>Generated images are compared with reference images pixel by pixel, using
 <code>ImageAnalyzer.assert_pixels_match</code> from <code>test/assets/assetlib.py</code>. Images have to have
-the same size and are converted to RGBA. By default every pixel must match exactly;
-some tests allow a <code>tolerance</code> (maximum difference of a single channel) and a
-<code>max_mismatch_ratio</code> (maximum fraction of pixels allowed to exceed that tolerance).
-The failure message reports the actual mismatch ratio and largest difference. Image
-output can vary with rendering and codec versions, so check differences before changing
+the same size and are converted to RGBA. By default every pixel must match exactly; some
+tests allow a <code>tolerance</code> (maximum difference of a single channel) and a
+<code>max_mismatch_ratio</code> (maximum fraction of pixels allowed to exceed that tolerance). The
+failure message reports the actual mismatch ratio and largest difference. Image output
+can vary with rendering and codec versions, so check differences before changing
 thresholds or regenerating references.</p>
 <p>When an image test fails, it may be hard to tell what changed from the assertion alone.
 Following flags open images of <strong>failed</strong> tests in the system image viewer:</p>
